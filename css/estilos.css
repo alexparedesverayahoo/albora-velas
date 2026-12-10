@@ -350,7 +350,7 @@ video.hero__medio.se-ve { opacity: 1; }
   margin-top: clamp(2.2rem, 6vh, 3.6rem); padding-top: 1.8rem; border-top: 1px solid var(--linea-suave);
 }
 .cuidados__titulo { margin: .2rem 0 0; font: 500 .76rem/1.3 var(--f-marca); letter-spacing: .28em; text-transform: uppercase; color: var(--acento); }
-.cuidados__lista { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 3rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--tinta-2); }
+.cuidados__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem 2.4rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--tinta-2); }
 .cuidados__lista li { position: relative; padding-left: 1.4rem; }
 .cuidados__lista li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .34rem; height: .34rem; background: var(--acento); transform: rotate(45deg); }
 
