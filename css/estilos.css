@@ -474,7 +474,8 @@ video.hero__medio.se-ve { opacity: 1; }
   .hero__cine { position: relative; inset: auto; flex: none; aspect-ratio: 1 / 1.03; max-height: 72vh; max-height: 72svh; }
   .hero__medio { object-position: 81% 50%; }
   .hero__velo { background: linear-gradient(0deg, var(--fondo) 0%, rgba(var(--velo), 0) 22%); }
-  .hero__texto { width: auto; margin: 0; padding: 1.2rem var(--pad) 2.4rem; }
+  /* el texto sube un poco sobre el final del video, que ahí ya se funde con el fondo */
+  .hero__texto { width: auto; margin: -1.5rem 0 0; padding: .6rem var(--pad) 2.4rem; }
   .hero__texto .antetitulo { margin-bottom: .9rem; }
   .hero__titulo { margin-bottom: 1rem; }
   .hero__bajada { max-width: 40ch; margin-bottom: 1.5rem; }
@@ -516,9 +517,24 @@ video.hero__medio.se-ve { opacity: 1; }
 @media (max-width: 560px) {
   .barra__acciones { gap: .45rem; }
   .barra__pedido { padding-left: .75rem; }
-  .hero__texto .antetitulo { font-size: .6rem; letter-spacing: .2em; white-space: nowrap; }
+  /* en el celular el video ocupa como mucho el 54 % del alto que se ve (el navegador se come parte de la
+     pantalla): así el botón "Ver las seis velas" entra en la primera pantalla. Si el bloque queda más ancho
+     que alto, el video muestra más cielo a los lados; el frasco y las tres piedras siguen enteros. */
+  .hero__cine { max-height: 54vh; max-height: 54svh; }
+  .hero__texto .antetitulo { font-size: .66rem; letter-spacing: .15em; white-space: nowrap; }
   /* la franja pasa a dos columnas */
-  .franja { grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding-block: .9rem; font-size: .58rem; letter-spacing: .14em; }
+  .franja { grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding-block: .9rem; font-size: .64rem; letter-spacing: .09em; }
+  /* los rótulos chicos de cada vela, un punto más grandes para leerlos en el celular */
+  .producto__ver { padding: .7rem .9rem; font-size: .66rem; letter-spacing: .18em; }
+  .producto__intencion { font-size: .7rem; letter-spacing: .22em; }
+  .producto__dato span { font-size: .65rem; letter-spacing: .18em; }
+}
+
+/* celulares bajos (iPhone SE, Android chicos): el video un poco más corto y el titular un punto menor */
+@media (max-width: 560px) and (max-height: 620px) {
+  .hero__cine { max-height: 48vh; max-height: 48svh; }
+  .hero__titulo { margin-bottom: .8rem; font-size: 2.9rem; }
+  .hero__bajada { margin-bottom: 1.2rem; }
 }
 
 /* pantallas bajas de escritorio (portátiles): la barra un poco más apretada */
@@ -722,12 +738,15 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
      Cada vela corre su video (--foco, en datos.js) para que entren el frasco y las TRES piedras. */
   .vela-inicio { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: var(--barra-h) 0 0; background: color-mix(in srgb, var(--tono) 9%, var(--fondo)); }
   .vela-inicio__cine { order: -1; border-radius: 0; box-shadow: none; }
-  .vela-inicio__pantalla { aspect-ratio: 10 / 9; max-height: 58vh; max-height: 58svh; }
+  /* el ancho va escrito: sin él, cuando el alto topa con su máximo el navegador encoge también el ancho
+     para respetar la proporción y la foto deja un hueco a la derecha (pasaba en celulares bajos) */
+  .vela-inicio__pantalla { width: 100%; aspect-ratio: 10 / 9; max-height: 58vh; max-height: 58svh; }
   .vela-inicio__banda { padding: .7rem var(--pad) .75rem; }
   .banda__notas { font-size: 1.08rem; }
-  .banda__base { font-size: .56rem; letter-spacing: .16em; }
-  .vela-inicio__texto { padding: 1.1rem var(--pad) 2.6rem; }
-  .volver { margin-bottom: .9rem; }
+  .banda__base { font-size: .6rem; letter-spacing: .12em; text-wrap: balance; }
+  .vela-inicio__texto { padding: .5rem var(--pad) 2.6rem; }
+  /* "Las seis velas" con alto de dedo */
+  .volver { min-height: 2.75rem; margin-bottom: .3rem; padding-block: 0; }
   .vela-inicio__nombre { font-size: clamp(2.9rem, 13vw, 4.4rem); margin-bottom: .8rem; }
   .vela-inicio__frase { margin-bottom: 1.2rem; }
   .vela-inicio__sello { margin-bottom: 1.4rem; font-size: .66rem; letter-spacing: .15em; white-space: nowrap; }
@@ -755,4 +774,136 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
   .ficha { grid-template-columns: minmax(0, 1fr); }
   .vela-otras__cabeza { align-items: flex-start; }
   .vela-otras__cabeza .boton { width: 100%; }
+  /* los rótulos chicos, un punto más grandes para leerlos en el celular */
+  .ficha dt { font-size: .66rem; letter-spacing: .22em; }
+  .vela-ficha__intencion { font-size: .68rem; }
+  .otra__intencion { font-size: .64rem; letter-spacing: .18em; }
+}
+@media (max-width: 360px) {
+  .banda__base { font-size: .56rem; letter-spacing: .08em; }
+  /* la caja de la ficha es más angosta que la pantalla: sin esto "Agregar al pedido" se parte en dos */
+  .vela-ficha__caja .boton { padding-inline: .75rem; letter-spacing: .14em; }
+}
+
+/* ==========================================================
+   Celulares: lo que se toca con el dedo
+   ========================================================== */
+html { -webkit-tap-highlight-color: rgba(134, 98, 31, .14); }
+.boton { text-align: center; }
+.barra__marca { display: flex; align-items: center; min-height: 2.75rem; }
+.barra__pedido { min-height: 2.75rem; }
+/* al llegar al final de la lista del pedido, la página de atrás no se arrastra */
+.pedido, .pedido__cuerpo { overscroll-behavior: contain; }
+.pedido__cabeza, .pedido__pie { flex: none; }
+
+/* con el dedo no existe "pasar por encima": lo que se levanta con el cursor quedaría levantado después
+   de tocarlo. Ahí se quita, y en su lugar el botón responde al apretarlo. */
+@media (hover: none) {
+  .producto:hover, .otra:hover { border-color: var(--linea-suave); box-shadow: none; transform: none; }
+  .producto:hover .producto__foto, .otra:hover .otra__foto { transform: none; }
+  .boton--principal:hover, .boton--whatsapp:hover { box-shadow: none; transform: none; }
+  .wsp.se-ve:hover { transform: none; }
+  .boton:active { transform: scale(.985); }
+  .barra__pedido:active, .paso-boton:active { border-color: var(--acento); background: var(--tarjeta); }
+  .pie__linea a { display: inline-block; padding: .7rem .2rem; }
+  .producto__nombre a { display: inline-block; padding-block: .25rem; }
+  /* los botones de cantidad del pedido, con tamaño de dedo también con el celular echado */
+  .paso-boton { width: 2.75rem; height: 2.75rem; }
+  /* con letra de menos de 16 px el iPhone acerca toda la página al tocar el campo de la nota */
+  .pedido__nota textarea { font-size: 1rem; }
+}
+
+/* ---------- el pedido en el celular (de pie, y también echado: ahí el cajón mide menos de 450 px) ---------- */
+@media (max-width: 480px), (orientation: landscape) and (max-height: 520px) and (max-width: 959px) {
+  .pedido__cabeza { padding: 1rem 1.25rem; }
+  .pedido__cuerpo { padding: .2rem 1.25rem; }
+  .pedido__pie { gap: .75rem; padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom)); }
+  /* cada vela del pedido en tres pisos: nombre, intención y debajo los botones, con tamaño de dedo.
+     Antes iban al costado y en pantallas de 320 px se salían del borde. */
+  .renglon { grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: .15rem .9rem; align-items: start; padding: 1rem 0 .85rem; }
+  .renglon__foto { grid-row: 1 / span 3; }
+  .renglon__nombre { grid-column: 2; grid-row: 1; }
+  .renglon:not(:has(.renglon__precio)) .renglon__nombre { grid-column: 2 / -1; }
+  .renglon__detalle { grid-column: 2 / -1; grid-row: 2; font-size: .62rem; line-height: 1.5; letter-spacing: .16em; }
+  .renglon .renglon__mando,
+  .renglon:not(:has(.renglon__precio)) .renglon__mando { grid-column: 2 / -1; grid-row: 3; margin-top: .5rem; }
+  .renglon__quitar { margin-left: auto; }
+  .paso-boton { width: 2.75rem; height: 2.75rem; }
+  .renglon__cant { min-width: 2.2rem; }
+  .pedido .boton--whatsapp { padding-inline: 1rem; letter-spacing: .14em; }
+}
+@media (max-width: 340px) {
+  .pedido .boton--whatsapp { font-size: .7rem; letter-spacing: .1em; }
+}
+
+/* ---------- en el celular, el botón de compra de la vela siempre a la mano ----------
+   Solo en la página de cada vela y solo en pantallas angostas: una barra fija abajo con el nombre y
+   "Agregar al pedido". js/vela.js la muestra cuando ningún botón de compra de la página está a la vista. */
+.compra-fija { display: none; }
+@media (max-width: 639px) and (min-height: 521px) {
+  .compra-fija {
+    position: fixed; inset: auto 0 0 0; z-index: 54;
+    display: flex; align-items: center; gap: .9rem;
+    padding: .6rem var(--pad) max(.6rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linea);
+    background: rgba(var(--velo), .95);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 -16px 30px -24px rgba(11, 24, 41, .55);
+    visibility: hidden; transform: translateY(105%);
+    transition: transform .45s var(--suave), visibility 0s .45s;
+  }
+  .compra-fija.se-ve { visibility: visible; transform: none; transition-delay: 0s; }
+  .compra-fija__nombre { flex: 1; min-width: 0; margin: 0; font: italic 500 1.22rem/1.05 var(--f-rotulo); text-wrap: balance; }
+  .compra-fija .boton { flex: none; min-height: 2.9rem; padding: .7rem 1.1rem; font-size: .7rem; letter-spacing: .16em; }
+  /* el botón de WhatsApp y el aviso suben para no quedar tapados por la barra */
+  .wsp { transition: opacity .4s, transform .4s var(--suave), bottom .45s var(--suave); }
+  .con-compra-fija .wsp { bottom: 5.2rem; }
+  .con-compra-fija .aviso { bottom: 9.6rem; }
+  .pagina-vela .pie { padding-bottom: 6.5rem; }
+}
+
+/* ---------- celular echado (pantalla baja y ancha) ---------- */
+@media (max-height: 520px) {
+  /* el pedido entero se desliza: con cabecera y pie fijos, la lista se quedaba sin sitio */
+  .pedido { overflow-y: auto; }
+  .pedido__cuerpo { flex: none; overflow: visible; }
+  .pedido__cabeza { padding-block: .7rem; }
+  .pedido__titulo { font-size: 1.6rem; }
+  .pedido__vacio { padding: 1.5rem 0; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 959px) {
+  :root { --barra-h: 3.5rem; }
+  .barra__menu { display: none; }
+  .barra__marca img { height: 2.1rem; }
+
+  /* portada: el video a la derecha, cuadrado como en vertical (frasco, colibrí y las tres piedras),
+     y el texto con su botón a la izquierda; todo en una pantalla */
+  .hero { flex-direction: row-reverse; align-items: stretch; height: auto; min-height: 100vh; min-height: 100svh; }
+  .hero__cine { position: relative; inset: auto; flex: 0 0 48%; aspect-ratio: auto; max-height: none; }
+  .hero__medio { object-position: 81% 50%; }
+  .hero__velo { background: linear-gradient(90deg, var(--fondo) 0%, rgba(var(--velo), 0) 18%); }
+  .hero__texto { flex: 1; align-self: center; width: auto; margin: 0; padding: calc(var(--barra-h) + .2rem) 1.2rem 1rem var(--pad); }
+  .hero__texto .antetitulo { margin-bottom: .6rem; font-size: .6rem; letter-spacing: .16em; white-space: nowrap; }
+  .hero__titulo { margin-bottom: .7rem; font-size: clamp(2.3rem, 6vw, 3.2rem); }
+  .hero__bajada { max-width: none; margin-bottom: 1rem; font-size: .95rem; line-height: 1.45; }
+
+  /* página de la vela: texto y botón a la izquierda, su video a la derecha */
+  .vela-inicio {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.6rem;
+    min-height: 0; padding: calc(var(--barra-h) + .6rem) var(--pad) 1.4rem;
+  }
+  .vela-inicio__cine { order: 0; border-radius: 3px; }
+  .vela-inicio__pantalla { width: auto; aspect-ratio: 16 / 9; max-height: none; }
+  .vela-inicio__banda { padding: .55rem .9rem .6rem; }
+  .banda__notas { font-size: .98rem; }
+  .vela-inicio__texto { padding: 0; }
+  .volver { min-height: 2.75rem; margin-bottom: 0; padding-block: 0; }
+  .vela-inicio__intencion { margin-bottom: .4rem; font-size: .66rem; }
+  .vela-inicio__nombre { margin-bottom: .5rem; font-size: clamp(2.1rem, 5.4vw, 3rem); }
+  .vela-inicio__frase { margin-bottom: .7rem; font-size: 1.12rem; }
+  .vela-inicio__sello { margin-bottom: .9rem; font-size: .62rem; letter-spacing: .14em; white-space: nowrap; }
+  .vela-inicio__sello::before { display: none; }
+  .vela-inicio__compra { flex-direction: row; align-items: center; gap: .6rem; }
+  .vela-inicio__compra .boton { flex: 1 1 auto; min-height: 2.75rem; padding: .6rem .8rem; font-size: .66rem; letter-spacing: .12em; }
+  .vela-inicio__nota { margin-top: .6rem; font-size: .8rem; }
 }

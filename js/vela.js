@@ -124,4 +124,26 @@
       }, { threshold: 0.05 }).observe(video);
     }
   }
+
+  /* En el celular: la barra de compra fija (abajo) aparece cuando ninguno de los botones "Agregar al pedido"
+     de la página está a la vista, y se esconde cuando alguno vuelve a verse. El margen de abajo descuenta
+     el alto de la propia barra, que taparía el botón. Solo se ve en pantallas angostas (css/estilos.css). */
+  var fija = document.getElementById("compraFija");
+  if (fija && "IntersectionObserver" in window) {
+    var aLaMano = [];
+    var ojo = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        var i = aLaMano.indexOf(en.target);
+        if (en.isIntersecting && i < 0) aLaMano.push(en.target);
+        if (!en.isIntersecting && i >= 0) aLaMano.splice(i, 1);
+      });
+      var mostrar = aLaMano.length === 0;
+      fija.classList.toggle("se-ve", mostrar);
+      document.body.classList.toggle("con-compra-fija", mostrar);
+    }, { threshold: 0.6, rootMargin: "0px 0px -64px 0px" });
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".vela-inicio__compra [data-agregar], .vela-ficha__caja [data-agregar]"),
+      function (boton) { ojo.observe(boton); }
+    );
+  }
 })();

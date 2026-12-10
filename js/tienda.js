@@ -179,7 +179,8 @@
     clearTimeout(respaldo);
     entrada.pause(); bucle.pause();
     entrada.classList.remove("se-ve"); bucle.classList.remove("se-ve");
-    if (quieto.matches) {
+    /* con "reducir movimiento" o con el ahorro de datos del celular encendido queda la foto, sin bajar los videos */
+    if (quieto.matches || (navigator.connection && navigator.connection.saveData)) {
       fase = "fijo";
       poster.src = rutaHero("poster.jpg");
       mostrarTitular();
