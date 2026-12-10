@@ -2,6 +2,8 @@
    ---------------------------------------------------------------
    Arma el catálogo desde js/datos.js y lleva el pedido, que se
    guarda en este navegador y se envía por WhatsApp.
+   Corre en la tienda (index.html) y en la página de cada vela:
+   lo que una página no tiene (catálogo, video del inicio) se salta.
    Para cambiar precios o textos no hace falta tocar este archivo:
    todo eso está en js/datos.js.                                    */
 (function () {
@@ -32,6 +34,8 @@
   }
   function tienePrecio(v) { return typeof v.precio === "number" && isFinite(v.precio) && v.precio >= 0; }
   function dinero(n) { return D.moneda + " " + n.toFixed(2); }
+  function pagina(v) { return v.id.replace(/_/g, "-") + ".html"; }   // la página propia de cada vela
+  function poner(selector, texto) { var n = $(selector); if (n) n.textContent = texto; return n; }
   function dato(rotulo, texto) {
     var p = crear("p", "producto__dato");
     p.appendChild(crear("span", "", rotulo));
@@ -44,7 +48,7 @@
      ========================================================== */
   var catalogo = $("#catalogo");
 
-  var productos = D.velas.map(function (d, i) {
+  if (catalogo) D.velas.forEach(function (d, i) {
     var li = crear("li", "");
     li.setAttribute("data-aparece", "");
     li.style.transitionDelay = ((i % 3) * 90) + "ms";
@@ -54,7 +58,9 @@
     el.style.setProperty("--tono", d.tono);
     el.setAttribute("aria-labelledby", el.id + "-nombre");
 
-    var marco = crear("div", "producto__marco");
+    var marco = crear("a", "producto__marco");          // clic en la foto: se abre la página de esa vela
+    marco.href = pagina(d);
+    marco.setAttribute("aria-label", "Ver la vela " + d.nombre);
     var foto = crear("img", "producto__foto");
     foto.src = "img/tarjetas/" + d.id + ".webp";
     foto.alt = "Vela " + d.nombre + " encendida, con sus tres piedras de cuarzo y los ingredientes de su aroma.";
@@ -62,11 +68,17 @@
     foto.loading = "lazy";
     foto.decoding = "async";
     marco.appendChild(foto);
+    var ver = crear("span", "producto__ver", "Ver la vela");
+    ver.setAttribute("aria-hidden", "true");
+    marco.appendChild(ver);
 
     var cuerpo = crear("div", "producto__cuerpo");
     cuerpo.appendChild(crear("p", "producto__intencion", d.intencion));
-    var nombre = crear("h3", "producto__nombre", d.nombre);
+    var nombre = crear("h3", "producto__nombre");
     nombre.id = el.id + "-nombre";
+    var enlace = crear("a", "", d.nombre);
+    enlace.href = pagina(d);
+    nombre.appendChild(enlace);
     cuerpo.appendChild(nombre);
     cuerpo.appendChild(crear("p", "producto__frase", d.frase));
     var notas = enLista(d.notas);
@@ -86,25 +98,22 @@
     el.appendChild(cuerpo);
     li.appendChild(el);
     catalogo.appendChild(li);
-
-    return { d: d, boton: boton };
   });
 
   /* textos que salen de datos.js */
   // mientras falte algún precio en datos.js, se avisa (aquí y en el pedido) que se confirma por WhatsApp
   var entrega = D.entrega + (D.velas.every(tienePrecio) ? "" : " Te confirmamos el precio por WhatsApp.");
-  $("#entregaTexto").textContent = entrega;
-  $("#entregaPaso").textContent = entrega;
-  $("#franjaEntrega").textContent = D.entrega.replace(/\.\s*$/, "");
+  poner("#entregaTexto", entrega);
+  poner("#entregaPaso", entrega);
+  poner("#franjaEntrega", D.entrega.replace(/\.\s*$/, ""));
   var consulta = "https://wa.me/" + D.whatsapp + "?text=" +
     encodeURIComponent("Hola " + D.marca + ", quiero consultar por sus velas.");
   $$("[data-consulta]").forEach(function (a) { a.href = consulta; });
-  $("#pieWhatsapp").textContent = D.telefono;
-  $("#pieWeb").textContent = D.web;
+  poner("#pieWhatsapp", D.telefono);
+  poner("#pieWeb", D.web);
   if (D.pagos && D.pagos.length) {
-    var pagos = $("#pagosTexto");
-    pagos.textContent = "Aceptamos " + enLista(D.pagos) + ".";
-    pagos.hidden = false;
+    var pagos = poner("#pagosTexto", "Aceptamos " + enLista(D.pagos) + ".");
+    if (pagos) pagos.hidden = false;
   }
 
   /* ==========================================================
@@ -142,6 +151,7 @@
      Inicio: el video entra una vez y después queda el bucle
      ========================================================== */
   var hero = $(".hero");
+  if (hero) (function () {          // solo la tienda tiene este video; las páginas de cada vela llevan el suyo (js/vela.js)
   var poster = $("#heroPoster");
   var bucle = $("#heroBucle");
   var entrada = $("#heroEntrada");
@@ -219,6 +229,9 @@
       bucle.pause();
     } else if (fase === "bucle") reproducir(bucle);
   }, { threshold: 0.05 }).observe(hero);
+
+  iniciarHero(window.scrollY < window.innerHeight * 0.5);
+  })();
 
   /* ==========================================================
      El pedido
@@ -342,18 +355,20 @@
       : "Te confirmamos el precio y la entrega por WhatsApp. ") + D.entrega;
     $("#enviarPedido").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(mensajeWhatsApp());
 
-    /* el botón de cada tarjeta dice cuántas llevas de esa vela */
-    productos.forEach(function (p) {
-      var n = 0;
-      pedido.items.forEach(function (it) { if (it.id === p.d.id) n += it.cant; });
-      p.boton.textContent = n ? "Agregar otra" : "Agregar al pedido";
+    /* cada botón de agregar (en la tienda o en la página de una vela) dice cuántas llevas de esa vela */
+    $$("[data-agregar]").forEach(function (boton) {
+      var v = buscarVela(boton.getAttribute("data-agregar"));
+      if (!v) return;
+      var it = renglon(v.id);
+      var n = it ? it.cant : 0;
+      boton.textContent = n ? "Agregar otra" : "Agregar al pedido";
       if (n) {
         var chip = crear("span", "boton__cuenta", String(n));
         chip.setAttribute("aria-hidden", "true");
-        p.boton.appendChild(chip);
-        p.boton.setAttribute("aria-label", "Agregar otra " + p.d.nombre + ". Llevas " + n + " en tu pedido");
+        boton.appendChild(chip);
+        boton.setAttribute("aria-label", "Agregar otra " + v.nombre + ". Llevas " + n + " en tu pedido");
       } else {
-        p.boton.removeAttribute("aria-label");
+        boton.removeAttribute("aria-label");
       }
     });
 
@@ -478,5 +493,4 @@
      ========================================================== */
   pintarPedido();
   cuadro();
-  iniciarHero(window.scrollY < window.innerHeight * 0.5);
 })();
