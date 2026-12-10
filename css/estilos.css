@@ -1,0 +1,514 @@
+/* ==========================================================
+   ALBORA · tienda
+   ========================================================== */
+
+@font-face { font-family: "Cinzel"; src: url("../fuentes/cinzel-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cinzel"; src: url("../fuentes/cinzel-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fuentes/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fuentes/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fuentes/cormorant-garamond-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fuentes/dm-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fuentes/dm-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fuentes/dm-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --noche: #0B1829;
+  --oro: #C5A059;
+  --marfil: #F5F2EB;
+  --f-rotulo: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
+  --f-marca: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  --f-texto: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --pad: clamp(1.25rem, 5vw, 5.5rem);
+  /* las secciones de la tienda no se estiran más de 88rem: en pantallas muy anchas quedan centradas */
+  --lado: max(var(--pad), calc((100vw - 88rem) / 2));
+  --barra-h: 4.5rem;
+  --suave: cubic-bezier(.22, .7, .2, 1);
+}
+
+/* La página es clara. Las secciones que llevan la clase "contraste" van en azul noche:
+   inicio claro, tienda oscura, cómo pedir claro, cuarzo oscuro, ritual claro, pie oscuro. */
+:root {
+  color-scheme: light;
+  --fondo: #F8EDE0;
+  --fondo-2: #F4DCC6;
+  --tinta: #0B1829;
+  --tinta-2: rgba(11, 24, 41, .8);
+  --tinta-3: rgba(11, 24, 41, .62);
+  --acento: #86621F;
+  --linea: rgba(134, 98, 31, .45);
+  --linea-suave: rgba(11, 24, 41, .16);
+  --velo: 248, 237, 224;
+  --boton-fondo: #0B1829;
+  --boton-tinta: #F5F2EB;
+  --tarjeta: rgba(255, 255, 255, .5);
+}
+.contraste {
+  color-scheme: dark;
+  --fondo: #0B1829;
+  --fondo-2: #0F2036;
+  --tinta: #F5F2EB;
+  --tinta-2: rgba(245, 242, 235, .78);
+  --tinta-3: rgba(245, 242, 235, .58);
+  --acento: #C5A059;
+  --linea: rgba(197, 160, 89, .38);
+  --linea-suave: rgba(245, 242, 235, .15);
+  --velo: 11, 24, 41;
+  --boton-fondo: #C5A059;
+  --boton-tinta: #0B1829;
+  --tarjeta: rgba(245, 242, 235, .035);
+  color: var(--tinta);
+}
+
+/* el color de cada vela, legible sobre el fondo donde cae (claro u oscuro) */
+.con-tono { --tono-texto: color-mix(in srgb, var(--tono) 52%, #0B1829); }
+.contraste .con-tono { --tono-texto: color-mix(in srgb, var(--tono) 80%, #F5F2EB); }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 1rem/1.6 var(--f-texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video { max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--acento); color: var(--fondo); }
+
+[hidden] { display: none !important; }
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.saltar {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  padding: .8rem 1.2rem; background: var(--boton-fondo); color: var(--boton-tinta);
+  font: 500 .8rem/1 var(--f-marca); letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  transition: top .2s;
+}
+.saltar:focus { top: 1rem; }
+.sin-js { padding: 6rem var(--pad); text-align: center; }
+
+/* ---------- piezas de texto ---------- */
+.antetitulo {
+  margin: 0 0 1.2rem;
+  font: 500 .74rem/1.3 var(--f-marca);
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--acento);
+}
+.titulo {
+  margin: 0 0 1.4rem;
+  font: 500 clamp(2.3rem, 4.7vw, 4.5rem)/1.03 var(--f-rotulo);
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+.titulo em { font-style: italic; }
+.titulo--medio { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.06; }
+.titulo--chico { margin-bottom: .8rem; font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.08; }
+.parrafo { margin: 0; max-width: 36ch; font-size: clamp(1rem, 1.15vw, 1.14rem); color: var(--tinta-2); }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.1rem; padding: .85rem 1.7rem;
+  border: 1px solid transparent; border-radius: 2px;
+  font: 600 .76rem/1 var(--f-marca); letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer;
+  transition: transform .3s var(--suave), background-color .3s, color .3s, border-color .3s, box-shadow .3s;
+}
+.boton--principal, .boton--whatsapp { background: var(--boton-fondo); color: var(--boton-tinta); }
+.boton--principal:hover, .boton--whatsapp:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55); }
+.boton--linea { background: transparent; color: var(--tinta); border-color: var(--linea); }
+.boton--linea:hover { border-color: var(--acento); background: var(--tarjeta); }
+.boton[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.boton__cuenta {
+  min-width: 1.35rem; height: 1.35rem; padding: 0 .28rem; border-radius: 999px;
+  background: var(--boton-tinta); color: var(--boton-fondo);
+  font: 700 .72rem/1.35rem var(--f-texto); letter-spacing: 0; text-align: center;
+}
+
+/* ---------- barra ---------- */
+.barra {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  height: var(--barra-h);
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid transparent;
+  transition: background-color .5s, border-color .5s;
+}
+.barra--solida {
+  background: rgba(var(--velo), .82);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom-color: var(--linea-suave);
+}
+.barra__marca { display: block; flex: none; }
+.barra__marca img { display: block; height: 2.7rem; width: auto; }
+.barra__menu { display: flex; gap: clamp(1.2rem, 2.4vw, 2.4rem); margin-left: clamp(1.2rem, 3.5vw, 3.5rem); }
+.barra__menu a {
+  position: relative; padding: .7rem 0;
+  font: 500 .7rem/1 var(--f-marca); letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+  color: var(--tinta);
+}
+.barra__menu a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px;
+  background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--suave);
+}
+.barra__menu a:hover::after, .barra__menu a:focus-visible::after { transform: scaleX(1); }
+.barra__acciones { display: flex; align-items: center; gap: .7rem; margin-left: auto; }
+.barra__pedido {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 2.6rem; padding: 0 .55rem 0 1rem;
+  border: 1px solid var(--linea); border-radius: 2px; background: transparent; color: var(--tinta);
+  font: 500 .68rem/1 var(--f-marca); letter-spacing: .2em; text-transform: uppercase;
+  cursor: pointer; transition: border-color .3s, background-color .3s;
+}
+.barra__pedido:hover { border-color: var(--acento); background: var(--tarjeta); }
+.cuenta {
+  min-width: 1.5rem; height: 1.5rem; padding: 0 .3rem; border-radius: 999px;
+  background: var(--acento); color: var(--fondo);
+  font: 700 .74rem/1.5rem var(--f-texto); letter-spacing: 0; text-align: center;
+}
+.cuenta.late { animation: latir .5s var(--suave); }
+@keyframes latir { 40% { transform: scale(1.35); } }
+
+/* ---------- inicio ---------- */
+.hero {
+  position: relative; display: flex; align-items: center;
+  height: 100vh; height: 100svh; min-height: 36rem;
+  overflow: hidden; background: var(--fondo);
+}
+.hero__cine { position: absolute; inset: 0; }
+.hero__medio {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; object-fit: cover; object-position: 84% 50%;
+}
+video.hero__medio { opacity: 0; transition: opacity .6s; }
+video.hero__medio.se-ve { opacity: 1; }
+.hero__velo {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 85% at 0% 62%, rgba(var(--velo), .62) 0%, rgba(var(--velo), .26) 52%, rgba(var(--velo), 0) 100%),
+    linear-gradient(0deg, rgba(var(--velo), .55) 0%, rgba(var(--velo), 0) 9%);
+}
+.hero__texto {
+  position: relative; z-index: 2;
+  width: min(47rem, 54vw); margin-top: 12vh; padding-left: var(--pad);
+}
+.hero__titulo {
+  margin: 0 0 1.6rem;
+  font: 500 clamp(3.2rem, 7.6vw, 7.8rem)/.93 var(--f-rotulo);
+  letter-spacing: -.022em;
+}
+.hero__titulo em { display: block; font-style: italic; color: var(--acento); }
+.hero__bajada { margin: 0 0 2.2rem; max-width: 31ch; font-size: clamp(1rem, 1.25vw, 1.2rem); color: var(--tinta-2); }
+.js .hero__texto > * { opacity: 0; transform: translateY(20px); transition: opacity 1.2s var(--suave), transform 1.2s var(--suave); }
+.js .hero--lista .hero__texto > * { opacity: 1; transform: none; }
+.hero--lista .hero__texto > :nth-child(2) { transition-delay: .12s; }
+.hero--lista .hero__texto > :nth-child(3) { transition-delay: .3s; }
+.hero--lista .hero__texto > :nth-child(4) { transition-delay: .45s; }
+
+/* ---------- franja: así es cada vela ---------- */
+.franja {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 0;
+  margin: 0; padding: .95rem var(--pad); list-style: none;
+  background: var(--acento); color: var(--fondo);
+  font: 600 .68rem/1.4 var(--f-marca); letter-spacing: .2em; text-transform: uppercase;
+}
+.franja li { display: flex; align-items: center; }
+.franja li + li::before {
+  content: ""; width: .32rem; height: .32rem; margin: 0 1.15rem;
+  background: currentColor; opacity: .75; transform: rotate(45deg);
+}
+
+/* ---------- la tienda: seis velas ---------- */
+.tienda {
+  padding: clamp(2.8rem, 7vh, 4.6rem) var(--lado) clamp(3.5rem, 9vh, 6rem);
+  background: var(--fondo); scroll-margin-top: var(--barra-h);
+}
+.tienda__cabeza {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.4rem 3rem;
+  margin-bottom: clamp(1.8rem, 4.5vh, 2.8rem);
+}
+.tienda__titular .antetitulo { margin-bottom: .8rem; }
+.tienda__titular .titulo { margin-bottom: 0; }
+.tienda__titular .titulo em { display: block; color: var(--acento); }
+/* el diferencial de la marca, dicho como en la etiqueta: entre dos filetes con rombo */
+.sello { display: grid; justify-items: center; gap: .55rem; max-width: 24rem; text-align: center; }
+.sello__titulo {
+  display: flex; align-items: center; gap: .75rem; margin: 0;
+  font: 600 .78rem/1.35 var(--f-marca); letter-spacing: .2em; text-transform: uppercase; color: var(--acento);
+}
+.sello__titulo::before, .sello__titulo::after {
+  content: ""; flex: none; width: 1.9rem; height: .42rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(45deg, transparent 35%, currentColor 35% 65%, transparent 65%) var(--rombo, right) center / .42rem .42rem no-repeat;
+}
+.sello__titulo::after { --rombo: left; }
+.sello__texto { margin: 0; font-size: .92rem; line-height: 1.45; color: var(--tinta-2); }
+
+.catalogo {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 2.1vw, 2.1rem);
+  margin: 0; padding: 0; list-style: none;
+}
+.producto {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border: 1px solid var(--linea-suave); border-radius: 3px; background: var(--tarjeta);
+  transition: border-color .3s, box-shadow .45s, transform .45s var(--suave);
+}
+.producto:hover { border-color: var(--linea); box-shadow: 0 26px 44px -30px rgba(11, 24, 41, .55); transform: translateY(-4px); }
+.producto__marco { aspect-ratio: 1; overflow: hidden; background: var(--fondo-2); }
+.producto__foto { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--suave); }
+.producto:hover .producto__foto { transform: scale(1.045); }
+/* la franja de color es la misma que lleva la base de la etiqueta de esa vela */
+.producto__cuerpo {
+  display: flex; flex-direction: column; flex: 1; gap: .4rem;
+  padding: 1.25rem 1.4rem 1.45rem; border-top: 4px solid var(--tono);
+}
+.producto__intencion {
+  margin: 0; font: 500 .66rem/1.3 var(--f-marca); letter-spacing: .24em; text-transform: uppercase;
+  color: var(--tono-texto);
+}
+.producto__nombre { margin: 0; font: italic 500 clamp(1.75rem, 2.3vw, 2.2rem)/1.02 var(--f-rotulo); letter-spacing: -.01em; }
+.producto__frase { margin: .1rem 0 .35rem; font: 500 1.14rem/1.25 var(--f-rotulo); color: var(--tinta); }
+.producto__dato { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--tinta-2); }
+.producto__dato span {
+  margin-right: .7em;
+  font: 500 .6rem/1 var(--f-marca); letter-spacing: .22em; text-transform: uppercase; color: var(--tono-texto);
+}
+.producto__compra { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: auto; padding-top: 1rem; }
+.producto__precio { margin: 0; font: 500 1.75rem/1 var(--f-rotulo); white-space: nowrap; }
+.producto__compra .boton { flex: 1 1 11rem; padding-inline: 1rem; }
+
+.tienda__cierre {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem;
+  margin-top: clamp(2rem, 5vh, 3rem); padding-top: 1.6rem; border-top: 1px solid var(--linea-suave);
+}
+.tienda__entrega { margin: 0; font-size: .98rem; color: var(--tinta-2); }
+.tienda__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* ---------- cómo pedir ---------- */
+.pedir {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(3.5rem, 9vh, 6rem) var(--lado);
+  background: var(--fondo); scroll-margin-top: var(--barra-h);
+}
+/* misma proporción que la foto: las seis velas entran completas, sin recorte */
+.pedir__marco { aspect-ratio: 2400 / 1357; overflow: hidden; border-radius: 3px; }
+.pedir__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pedir__texto .antetitulo { margin-bottom: .8rem; }
+.pedir__pasos { counter-reset: paso; display: grid; gap: 1.15rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.pedir__pasos li {
+  counter-increment: paso;
+  display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start;
+  font-size: .96rem; line-height: 1.5; color: var(--tinta-2);
+}
+.pedir__pasos li::before {
+  content: counter(paso);
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border: 1px solid var(--linea); border-radius: 50%;
+  font: 500 1.25rem/1 var(--f-rotulo); color: var(--acento);
+}
+.pedir__pasos strong { display: block; margin-bottom: .1rem; font: 500 1.35rem/1.2 var(--f-rotulo); color: var(--tinta); }
+.pedir__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
+.pedir__nota { margin: 1.3rem 0 0; font-size: .9rem; color: var(--tinta-3); }
+
+/* ---------- cuarzo y hecha a mano ---------- */
+.razones {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.1rem, 2.1vw, 2.1rem);
+  padding: clamp(3.5rem, 9vh, 6rem) var(--lado); background: var(--fondo);
+}
+.razon {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--linea-suave); border-radius: 3px; background: var(--tarjeta);
+  scroll-margin-top: calc(var(--barra-h) + 1rem);
+}
+.razon__marco { aspect-ratio: 16 / 9; overflow: hidden; }
+.razon__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
+.razon__texto { padding: 1.5rem 1.7rem 1.8rem; }
+.razon__texto .antetitulo { margin-bottom: .7rem; }
+.razon__texto .parrafo { max-width: 44ch; }
+
+/* ---------- ritual y cuidados ---------- */
+.ritual { padding: clamp(3.5rem, 9vh, 6rem) var(--lado); background: var(--fondo-2); scroll-margin-top: var(--barra-h); }
+.ritual__cabeza { max-width: 42rem; margin-bottom: clamp(2rem, 5vh, 3.2rem); }
+.ritual__cabeza .antetitulo { margin-bottom: .8rem; }
+.ritual__cabeza .titulo { margin-bottom: 0; }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4.2vw, 4.5rem); margin: 0; padding: 0; list-style: none; }
+.paso { padding-top: 1.4rem; border-top: 1px solid var(--linea); }
+.paso__n { display: block; margin-bottom: .8rem; font: italic 500 clamp(2.6rem, 3.8vw, 3.6rem)/.85 var(--f-rotulo); color: var(--acento); }
+.paso__titulo { margin: 0 0 .5rem; font: 500 1.5rem/1.15 var(--f-rotulo); }
+.paso p { margin: 0; max-width: 33ch; color: var(--tinta-2); }
+.cuidados {
+  display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 1.5rem 2.5rem;
+  margin-top: clamp(2.2rem, 6vh, 3.6rem); padding-top: 1.8rem; border-top: 1px solid var(--linea-suave);
+}
+.cuidados__titulo { margin: .2rem 0 0; font: 500 .76rem/1.3 var(--f-marca); letter-spacing: .28em; text-transform: uppercase; color: var(--acento); }
+.cuidados__lista { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 3rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--tinta-2); }
+.cuidados__lista li { position: relative; padding-left: 1.4rem; }
+.cuidados__lista li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .34rem; height: .34rem; background: var(--acento); transform: rotate(45deg); }
+
+/* ---------- pie ---------- */
+.pie {
+  display: grid; justify-items: center; gap: .5rem;
+  padding: clamp(3rem, 8vh, 5rem) var(--pad) 3rem;
+  border-top: 1px solid var(--linea-suave); text-align: center; background: var(--fondo);
+}
+.pie__logo { width: 11.5rem; height: auto; margin-bottom: 1.2rem; }
+.pie__linea { margin: 0; font: 500 .74rem/1.6 var(--f-marca); letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-2); }
+.pie__linea a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .3em; }
+.pie__chico { margin: 1.4rem 0 0; font-size: .84rem; color: var(--tinta-3); }
+
+/* ---------- WhatsApp siempre a la mano ---------- */
+.wsp {
+  position: fixed; right: clamp(.9rem, 2vw, 1.6rem); bottom: clamp(.9rem, 2vw, 1.6rem); z-index: 55;
+  display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: #25D366; color: #fff;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none;
+  transition: opacity .4s, transform .4s var(--suave);
+}
+.wsp.se-ve { opacity: 1; transform: none; pointer-events: auto; }
+.wsp.se-ve:hover { transform: translateY(-3px) scale(1.05); }
+.wsp svg { width: 1.9rem; height: 1.9rem; fill: currentColor; }
+.wsp:focus-visible { outline-color: #fff; box-shadow: 0 0 0 4px #128C7E; }
+
+/* ---------- pedido (cajón) ---------- */
+.telon { position: fixed; inset: 0; z-index: 80; background: rgba(4, 9, 17, .6); opacity: 0; transition: opacity .4s; }
+.telon.abierto { opacity: 1; }
+.pedido {
+  position: fixed; top: 0; right: 0; z-index: 90;
+  display: flex; flex-direction: column;
+  width: min(28rem, 100vw); height: 100vh; height: 100dvh;
+  background: var(--fondo); color: var(--tinta);
+  border-left: 1px solid var(--linea);
+  transform: translateX(102%); transition: transform .55s var(--suave);
+}
+.pedido.abierto { transform: none; }
+.pedido__cabeza { display: flex; align-items: center; justify-content: space-between; padding: 1.3rem 1.5rem; border-bottom: 1px solid var(--linea-suave); }
+.pedido__titulo { margin: 0; font: italic 500 2rem/1 var(--f-rotulo); }
+.pedido__cerrar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid transparent; border-radius: 2px; background: none; cursor: pointer; }
+.pedido__cerrar:hover { border-color: var(--linea); }
+.pedido__cuerpo { flex: 1; overflow-y: auto; padding: .4rem 1.5rem; }
+.pedido__lista { margin: 0; padding: 0; list-style: none; }
+.renglon { display: grid; grid-template-columns: 3.4rem 1fr auto; gap: .2rem 1rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--linea-suave); }
+.renglon__foto { grid-row: span 2; height: 4.6rem; width: auto; justify-self: center; }
+.renglon__nombre { margin: 0; font: italic 500 1.3rem/1.1 var(--f-rotulo); }
+.renglon__detalle { margin: 0; grid-column: 2; font: 500 .6rem/1 var(--f-marca); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-3); }
+.renglon__precio { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; font: 500 1.1rem/1 var(--f-rotulo); }
+.renglon__mando { grid-column: 3; grid-row: 2; display: flex; align-items: center; gap: .2rem; }
+.renglon:not(:has(.renglon__precio)) .renglon__mando { grid-row: 1 / span 2; }
+.paso-boton { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--linea-suave); border-radius: 2px; background: none; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.paso-boton:hover { border-color: var(--acento); }
+.renglon__cant { min-width: 1.7rem; text-align: center; font-weight: 500; }
+.renglon__quitar { margin-left: .3rem; border-color: transparent; color: var(--tinta-3); }
+.pedido__vacio { display: grid; justify-items: center; gap: 1.4rem; padding: 4rem 0; text-align: center; color: var(--tinta-2); }
+.pedido__vacio p { margin: 0; font: 500 1.4rem/1.2 var(--f-rotulo); }
+.pedido__pie { display: grid; gap: .9rem; padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid var(--linea-suave); background: var(--fondo-2); }
+.pedido__nota { display: grid; gap: .4rem; font-size: .8rem; color: var(--tinta-3); }
+.pedido__nota textarea {
+  width: 100%; padding: .65rem .8rem; resize: vertical;
+  border: 1px solid var(--linea-suave); border-radius: 2px; background: var(--fondo); color: var(--tinta);
+  font: 400 .92rem/1.4 var(--f-texto);
+}
+.pedido__nota textarea:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.pedido__total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 500 1.5rem/1 var(--f-rotulo); }
+.pedido__total:empty { display: none; }
+.boton--whatsapp { width: 100%; }
+.pedido__ayuda { margin: 0; font-size: .8rem; color: var(--tinta-3); }
+
+/* ---------- aviso ---------- */
+.aviso {
+  position: fixed; left: 50%; bottom: 1.4rem; z-index: 70;
+  max-width: calc(100vw - 2rem); padding: .85rem 1.3rem;
+  border: 1px solid var(--linea); border-radius: 2px;
+  background: rgba(var(--velo), .94); color: var(--tinta);
+  font-size: .92rem; text-align: center;
+  transform: translate(-50%, 180%); opacity: 0; transition: transform .5s var(--suave), opacity .4s;
+}
+.aviso.se-ve { transform: translate(-50%, 0); opacity: 1; }
+.aviso button { margin-left: .8rem; padding: 0; border: 0; background: none; color: var(--acento); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* ---------- aparecer al bajar ---------- */
+.js [data-aparece] { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--suave), transform .8s var(--suave); }
+.js [data-aparece].es-visible { opacity: 1; transform: none; }
+
+/* ==========================================================
+   Pantallas angostas o verticales: el inicio pone el video arriba
+   ========================================================== */
+@media (max-width: 899px), (max-aspect-ratio: 13/10) {
+  :root { --barra-h: 4rem; }
+  .barra__menu { display: none; }
+  .barra__marca img { height: 2.3rem; }
+
+  /* el video arriba y el texto debajo, todo dentro de la primera pantalla: el botón no queda escondido.
+     El video va en un bloque casi cuadrado y corrido a la derecha: así entran el frasco entero y las
+     TRES piedras de cuarzo (en un bloque más alto se recortaría una piedra). */
+  .hero { flex-direction: column; align-items: stretch; height: auto; min-height: 0; }
+  .hero__cine { position: relative; inset: auto; flex: none; aspect-ratio: 1 / 1.03; max-height: 72vh; max-height: 72svh; }
+  .hero__medio { object-position: 81% 50%; }
+  .hero__velo { background: linear-gradient(0deg, var(--fondo) 0%, rgba(var(--velo), 0) 22%); }
+  .hero__texto { width: auto; margin: 0; padding: 1.2rem var(--pad) 2.4rem; }
+  .hero__texto .antetitulo { margin-bottom: .9rem; }
+  .hero__titulo { margin-bottom: 1rem; }
+  .hero__bajada { max-width: 40ch; margin-bottom: 1.5rem; }
+}
+
+/* ---------- la tienda según el ancho ---------- */
+/* cuando la franja ya no entra en una línea, pasa a cuatro columnas sin rombos */
+@media (max-width: 1239px) {
+  .franja { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem 1.5rem; text-align: center; }
+  .franja li { justify-content: center; }
+  .franja li + li::before { display: none; }
+  .franja__extra { display: none !important; }
+}
+
+@media (max-width: 1099px) {
+  .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .tienda__cabeza { align-items: flex-start; }
+  .sello { justify-items: start; max-width: none; text-align: left; }
+  .sello__titulo::before { display: none; }
+  .pedir { grid-template-columns: 1fr; }
+  .razones { grid-template-columns: 1fr; }
+  .pasos { grid-template-columns: 1fr; gap: 1.6rem; }
+  .cuidados, .cuidados__lista { grid-template-columns: 1fr; }
+  /* el aviso sube para no quedar debajo del botón de WhatsApp */
+  .aviso { bottom: 5.4rem; }
+}
+
+@media (max-width: 639px) {
+  .catalogo { grid-template-columns: 1fr; gap: 1.4rem; }
+  .producto__nombre { font-size: 2.1rem; }
+  .producto__compra .boton { min-height: 3.3rem; }
+  .tienda__cierre { flex-direction: column; align-items: stretch; text-align: center; }
+  .tienda__acciones, .pedir__acciones { flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .barra__acciones { gap: .45rem; }
+  .barra__pedido { padding-left: .75rem; }
+  .hero__texto .antetitulo { font-size: .6rem; letter-spacing: .2em; white-space: nowrap; }
+  /* la franja pasa a dos columnas */
+  .franja { grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding-block: .9rem; font-size: .58rem; letter-spacing: .14em; }
+}
+
+/* pantallas bajas de escritorio (portátiles): la barra un poco más apretada */
+@media (min-width: 900px) and (max-height: 700px) {
+  :root { --barra-h: 3.9rem; }
+  .barra__marca img { height: 2.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js [data-aparece], .js .hero__texto > * { opacity: 1; transform: none; }
+}

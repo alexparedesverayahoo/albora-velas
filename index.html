@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALBORA · Velas aromáticas con intención</title>
+<meta name="description" content="Seis velas aromáticas de cera de soya natural, hechas a mano, cada una con 3 piedras de cuarzo natural. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#F8EDE0">
+<link rel="icon" type="image/svg+xml" href="img/marca/colibri_oro.svg">
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="saltar" href="#tienda">Ir a las velas</a>
+
+<header class="barra" id="barra">
+  <a class="barra__marca" href="#inicio" aria-label="ALBORA, volver al inicio">
+    <img src="img/marca/logo_noche.svg" alt="" width="122" height="52">
+  </a>
+  <nav class="barra__menu" aria-label="Secciones">
+    <a href="#tienda">Velas</a>
+    <a href="#pedir">Cómo pedir</a>
+    <a href="#cuarzo">Cuarzo</a>
+    <a href="#ritual">Ritual</a>
+  </nav>
+  <div class="barra__acciones">
+    <button type="button" class="barra__pedido" id="abrirPedido" aria-haspopup="dialog" aria-controls="pedido">
+      Pedido <span class="cuenta" id="cuenta" aria-hidden="true">0</span><span class="oculto" id="cuentaTexto">, vacío</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ───────── Inicio ───────── -->
+  <section class="hero" id="inicio" aria-labelledby="heroTitulo">
+    <div class="hero__cine" aria-hidden="true">
+      <img class="hero__medio" id="heroPoster" alt="" width="1920" height="1080">
+      <video class="hero__medio" id="heroBucle" muted playsinline loop preload="auto"></video>
+      <video class="hero__medio" id="heroEntrada" muted playsinline preload="auto"></video>
+      <div class="hero__velo"></div>
+    </div>
+    <div class="hero__texto">
+      <p class="antetitulo">Velas aromáticas · Hechas a mano</p>
+      <h1 class="hero__titulo" id="heroTitulo">Enciende <em>tu intención</em></h1>
+      <p class="hero__bajada">Seis velas de cera de soya natural. Cada una con su aroma, su intención y sus 3 piedras de cuarzo natural.</p>
+      <a class="boton boton--principal" href="#tienda">Ver las seis velas</a>
+    </div>
+  </section>
+
+  <!-- ───────── Franja: así es cada vela ───────── -->
+  <ul class="franja" aria-label="Así es cada vela">
+    <li>Cera de soya natural</li>
+    <li>Hecha a mano</li>
+    <li>3 piedras de cuarzo natural</li>
+    <li class="franja__extra">135 g</li>
+    <li id="franjaEntrega">Hacemos delivery donde tú nos digas</li>
+  </ul>
+
+  <!-- ───────── La tienda: las seis velas (se arma desde js/datos.js) ───────── -->
+  <section class="tienda contraste" id="tienda" aria-labelledby="tiendaTitulo">
+    <div class="tienda__cabeza">
+      <div class="tienda__titular">
+        <p class="antetitulo">La colección · seis velas</p>
+        <h2 class="titulo titulo--medio" id="tiendaTitulo">Cada vela nace con una intención. <em>Tú eliges cuál encender.</em></h2>
+      </div>
+      <div class="sello">
+        <p class="sello__titulo">Con 3 piedras de cuarzo natural</p>
+        <p class="sello__texto">Van en cada vela: siempre tres, de colores distintos.</p>
+      </div>
+    </div>
+    <ul class="catalogo" id="catalogo"></ul>
+    <div class="tienda__cierre">
+      <p class="tienda__entrega" id="entregaTexto"></p>
+      <div class="tienda__acciones">
+        <button type="button" class="boton boton--linea" id="agregarSeis">Agregar las seis</button>
+        <button type="button" class="boton boton--principal" data-abrir-pedido>Ver mi pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Cómo pedir ───────── -->
+  <section class="pedir" id="pedir" aria-labelledby="pedirTitulo">
+    <div class="pedir__marco"><img class="pedir__foto" src="img/detalles/seis.jpg" alt="Las seis velas ALBORA en fila, con tres piedras de cuarzo delante" width="2400" height="1357" loading="lazy" decoding="async"></div>
+    <div class="pedir__texto">
+      <p class="antetitulo">Cómo pedir</p>
+      <h2 class="titulo titulo--medio" id="pedirTitulo">Tu pedido, <em>en tres pasos</em></h2>
+      <ol class="pedir__pasos">
+        <li><div><strong>Agrega tus velas</strong>Elige una, varias o las seis. Cada una trae sus 3 piedras de cuarzo.</div></li>
+        <li><div><strong>Envía tu pedido por WhatsApp</strong>Se abre el chat con tu lista ya escrita. Solo tienes que enviarla.</div></li>
+        <li><div><strong>Coordinamos la entrega</strong><span id="entregaPaso">Hacemos delivery donde tú nos digas.</span></div></li>
+      </ol>
+      <div class="pedir__acciones">
+        <button type="button" class="boton boton--principal" data-abrir-pedido>Ver mi pedido</button>
+        <a class="boton boton--linea" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <p class="pedir__nota" id="pagosTexto" hidden></p>
+    </div>
+  </section>
+
+  <!-- ───────── Cuarzo y hecha a mano ───────── -->
+  <section class="razones contraste" aria-label="Cómo es cada vela">
+    <article class="razon" id="cuarzo" aria-labelledby="cuarzoTitulo">
+      <div class="razon__marco"><img class="razon__foto" src="img/detalles/cuarzo.jpg" alt="Tres piedras de cuarzo natural, de colores distintos, sobre la cera de una vela ALBORA" width="2400" height="1357" loading="lazy" decoding="async"></div>
+      <div class="razon__texto">
+        <p class="antetitulo">Piedras de cuarzo natural</p>
+        <h2 class="titulo titulo--chico" id="cuarzoTitulo">Cada vela trae <em>3 piedras de cuarzo</em></h2>
+        <p class="parrafo">Siempre son tres, de colores distintos, y vienen sobre la cera. Antes de encender tu vela, retíralas y guárdalas contigo.</p>
+      </div>
+    </article>
+    <article class="razon" id="hecha-a-mano" aria-labelledby="manoTitulo">
+      <div class="razon__marco"><img class="razon__foto" src="img/detalles/manos.jpg" alt="Manos vertiendo cera de soya en frascos de vidrio esmerilado, junto a un cuenco con piedras de cuarzo" width="2400" height="1357" loading="lazy" decoding="async"></div>
+      <div class="razon__texto">
+        <p class="antetitulo">Vela artesanal</p>
+        <h2 class="titulo titulo--chico" id="manoTitulo">Hecha a mano, <em>de cera de soya natural</em></h2>
+        <p class="parrafo">135 gramos de cera en un frasco de vidrio esmerilado con tapa de madera.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ───────── Ritual y cuidados ───────── -->
+  <section class="ritual" id="ritual" aria-labelledby="ritualTitulo">
+    <div class="ritual__cabeza">
+      <p class="antetitulo" data-aparece>El ritual</p>
+      <h2 class="titulo titulo--medio" id="ritualTitulo" data-aparece>Tres pasos <em>antes de la llama</em></h2>
+    </div>
+    <ol class="pasos">
+      <li class="paso" data-aparece>
+        <span class="paso__n" aria-hidden="true">1</span>
+        <h3 class="paso__titulo">Prepara tu espacio</h3>
+        <p>Elige un lugar tranquilo y coloca tu vela sobre una superficie firme y resistente al calor.</p>
+      </li>
+      <li class="paso" data-aparece>
+        <span class="paso__n" aria-hidden="true">2</span>
+        <h3 class="paso__titulo">Declara tu intención</h3>
+        <p>Respira profundo y di en voz alta, o escribe, eso que eliges manifestar.</p>
+      </li>
+      <li class="paso" data-aparece>
+        <span class="paso__n" aria-hidden="true">3</span>
+        <h3 class="paso__titulo">Enciende y agradece</h3>
+        <p>Deja que el aroma te acompañe. Al terminar, apágala con calma y agradece el momento.</p>
+      </li>
+    </ol>
+    <div class="cuidados" data-aparece>
+      <h3 class="cuidados__titulo">Cuídala</h3>
+      <ul class="cuidados__lista">
+        <li>Retira las 3 piedras de cuarzo antes de encenderla.</li>
+        <li>Mantenla siempre a la vista, lejos de niños, mascotas, materiales inflamables y corrientes de aire.</li>
+        <li>No la dejes encendida más de 3 horas seguidas.</li>
+        <li>Deja que se enfríe antes de moverla y no la apagues con agua.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie contraste">
+  <img class="pie__logo" src="img/marca/logo_oro.svg" alt="ALBORA" width="188" height="80" loading="lazy">
+  <p class="pie__linea">Pedidos por WhatsApp · <a id="pieWhatsapp" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener">968 271 656</a></p>
+  <p class="pie__linea" id="pieWeb"></p>
+  <p class="pie__chico">Velas aromáticas de cera de soya natural, hechas a mano, con 3 piedras de cuarzo natural.</p>
+</footer>
+
+<!-- ───────── WhatsApp siempre a la mano ───────── -->
+<a class="wsp" id="wsp" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener" aria-label="Escribir a ALBORA por WhatsApp" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ───────── Pedido (cajón lateral) ───────── -->
+<div class="telon" id="telon" hidden></div>
+<aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedidoTitulo" hidden>
+  <header class="pedido__cabeza">
+    <h2 class="pedido__titulo" id="pedidoTitulo">Tu pedido</h2>
+    <button type="button" class="pedido__cerrar" id="cerrarPedido" aria-label="Cerrar el pedido">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="pedido__cuerpo">
+    <ul class="pedido__lista" id="pedidoLista"></ul>
+    <div class="pedido__vacio" id="pedidoVacio">
+      <p>Todavía no agregas ninguna vela.</p>
+      <a class="boton boton--linea" href="#tienda" data-cerrar-pedido>Ver las seis velas</a>
+    </div>
+  </div>
+  <footer class="pedido__pie" id="pedidoPie">
+    <label class="pedido__nota">
+      <span>Nota para tu pedido (opcional)</span>
+      <textarea id="pedidoNota" rows="2" maxlength="240" placeholder="Por ejemplo: es para regalo"></textarea>
+    </label>
+    <p class="pedido__total" id="pedidoTotal"></p>
+    <a class="boton boton--whatsapp" id="enviarPedido" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="pedido__ayuda" id="pedidoAyuda"></p>
+  </footer>
+</aside>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<noscript><p class="sin-js">Esta tienda necesita JavaScript para mostrar la colección y armar tu pedido. También puedes escribirnos por WhatsApp al 968 271 656.</p></noscript>
+
+<script src="js/datos.js"></script>
+<script src="js/tienda.js"></script>
+</body>
+</html>
