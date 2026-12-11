@@ -35,6 +35,7 @@
   function tienePrecio(v) { return typeof v.precio === "number" && isFinite(v.precio) && v.precio >= 0; }
   function dinero(n) { return D.moneda + " " + n.toFixed(2); }
   function pagina(v) { return v.id.replace(/_/g, "-") + ".html"; }   // la página propia de cada vela
+  function mayuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function poner(selector, texto) { var n = $(selector); if (n) n.textContent = texto; return n; }
   function dato(rotulo, texto) {
     var p = crear("p", "producto__dato");
@@ -63,7 +64,7 @@
     marco.setAttribute("aria-label", "Ver la vela " + d.nombre);
     var foto = crear("img", "producto__foto");
     foto.src = "img/tarjetas/" + d.id + ".webp";
-    foto.alt = "Vela " + d.nombre + " encendida, con sus tres piedras de cuarzo y los ingredientes de su aroma.";
+    foto.alt = "Vela " + d.nombre + " encendida, con sus tres cuarzos naturales y los ingredientes de su aroma.";
     foto.width = 1080; foto.height = 1080;
     foto.loading = "lazy";
     foto.decoding = "async";
@@ -81,10 +82,16 @@
     nombre.appendChild(enlace);
     cuerpo.appendChild(nombre);
     cuerpo.appendChild(crear("p", "producto__frase", d.frase));
-    var notas = enLista(d.notas);
-    cuerpo.appendChild(dato("Notas", notas.charAt(0).toUpperCase() + notas.slice(1) + "."));
-    cuerpo.appendChild(dato("Ideal para", d.ideal));
-    if (D.cuarzo) cuerpo.appendChild(dato("Cuarzo", D.cuarzo));   // el diferencial: siempre tres piedras
+    if (d.fragancia) cuerpo.appendChild(crear("p", "producto__texto", d.fragancia));
+    cuerpo.appendChild(dato("Notas aromáticas", mayuscula(enLista(d.notas)) + "."));
+    cuerpo.appendChild(dato("Ideal para", mayuscula(enLista(d.ideal)) + "."));
+    if (D.cuarzo) cuerpo.appendChild(dato("Decorada con", D.cuarzo + "."));   // el diferencial: siempre tres
+    if (d.afirmacion) {                                   // lo que se dice al encenderla
+      var afirmacion = crear("p", "producto__afirmacion");
+      afirmacion.appendChild(crear("span", "", "Al encender, intenciona:"));
+      afirmacion.appendChild(document.createTextNode("«" + d.afirmacion + "»."));
+      cuerpo.appendChild(afirmacion);
+    }
 
     var compra = crear("div", "producto__compra");
     if (tienePrecio(d)) compra.appendChild(crear("p", "producto__precio", dinero(d.precio)));
@@ -104,7 +111,6 @@
   // mientras falte algún precio en datos.js, se avisa (aquí y en el pedido) que se confirma por WhatsApp
   var entrega = D.entrega + (D.velas.every(tienePrecio) ? "" : " Te confirmamos el precio por WhatsApp.");
   poner("#entregaTexto", entrega);
-  poner("#entregaPaso", entrega);
   poner("#franjaEntrega", D.entrega.replace(/\.\s*$/, ""));
   var consulta = "https://wa.me/" + D.whatsapp + "?text=" +
     encodeURIComponent("Hola " + D.marca + ", quiero consultar por sus velas.");
@@ -299,6 +305,15 @@
     return l.join("\n");
   }
 
+  /* "Enviar pedido por WhatsApp" (en el cajón) lleva la lista. "Comprar por WhatsApp" (en Cómo comprar)
+     también la lleva si ya hay velas en el pedido; si no hay, abre el chat para pedir. */
+  function enlacesDeCompra() {
+    var chat = "https://wa.me/" + D.whatsapp + "?text=";
+    $("#enviarPedido").href = chat + encodeURIComponent(mensajeWhatsApp());
+    var texto = pedido.items.length ? mensajeWhatsApp() : "Hola " + D.marca + ", quiero comprar sus velas.";
+    $$("[data-comprar]").forEach(function (a) { a.href = chat + encodeURIComponent(texto); });
+  }
+
   function botonRenglon(accion, it, texto, rotulo) {
     var b = crear("button", "paso-boton" + (accion === "quitar" ? " renglon__quitar" : ""), texto);
     b.type = "button";
@@ -351,10 +366,9 @@
       total.appendChild(crear("span", "", "Total"));
       total.appendChild(crear("span", "", dinero(r.total)));
     }
-    $("#pedidoAyuda").textContent = (r.conPrecios
-      ? "La entrega se coordina por WhatsApp. "
-      : "Te confirmamos el precio y la entrega por WhatsApp. ") + D.entrega;
-    $("#enviarPedido").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(mensajeWhatsApp());
+    $("#pedidoAyuda").textContent = "Por WhatsApp confirmaremos " + (r.conPrecios ? "" : "el precio, ") +
+      "la disponibilidad, el método de pago y el envío.";
+    enlacesDeCompra();
 
     /* cada botón de agregar (en la tienda o en la página de una vela) dice cuántas llevas de esa vela */
     $$("[data-agregar]").forEach(function (boton) {
@@ -467,7 +481,7 @@
   campoNota.addEventListener("input", function () {
     pedido.nota = campoNota.value.slice(0, 240);
     guardarPedido();
-    $("#enviarPedido").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(mensajeWhatsApp());
+    enlacesDeCompra();
   });
 
   /* todos los botones de la página */

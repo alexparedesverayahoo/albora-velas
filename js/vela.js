@@ -2,7 +2,8 @@
    ---------------------------------------------------------------
    Cada vela tiene su página (pide-un-deseo.html, deseo-divino.html…).
    Este archivo mira qué vela es (data-vela, en <body>) y pone sus
-   textos, sus notas de aroma, las otras cinco velas y su video.
+   textos, sus notas aromáticas, su afirmación, las otras cinco
+   velas y su video.
    Todo sale de js/datos.js: para cambiar un texto o un precio se
    edita ese archivo y nada más.
    El pedido lo lleva js/tienda.js, que se carga después de este.   */
@@ -55,6 +56,16 @@
   });
   /* y las notas dichas de corrido: "prosecco rosado, peonía, ámbar y naranja" */
   $$("[data-notas-texto]").forEach(function (n) { n.textContent = enLista(v.notas); });
+  $$("[data-notas-frase]").forEach(function (n) { n.textContent = mayuscula(enLista(v.notas)); });
+  /* las notas como titular, con las dos últimas en cursiva: "Prosecco rosado, peonía, ámbar y naranja." */
+  $$("[data-notas-titulo]").forEach(function (n) {
+    var corte = v.notas.length < 3 ? 0 : v.notas.length - 2;
+    n.textContent = corte ? mayuscula(v.notas.slice(0, corte).join(", ")) + ", " : "";
+    var cola = enLista(v.notas.slice(corte)) + ".";
+    n.appendChild(crear("em", "", corte ? cola : mayuscula(cola)));
+  });
+  /* lo que se dice al encenderla */
+  if (v.afirmacion) $$("[data-afirmacion]").forEach(function (n) { n.textContent = "«" + v.afirmacion + "»."; });
 
   /* precio: se muestra cuando la vela lo tiene en datos.js; si no, se avisa que se confirma por WhatsApp */
   var conPrecio = tienePrecio(v);
@@ -64,7 +75,7 @@
   });
   $$("[data-sin-precio]").forEach(function (n) { n.hidden = conPrecio; });
 
-  $$("[data-entrega]").forEach(function (n) { n.textContent = D.entrega; });
+  $$("[data-entrega]").forEach(function (n) { n.textContent = D.entrega.replace(/\.\s*$/, ""); });
   if (D.cuarzo) $$("[data-cuarzo]").forEach(function (n) { n.textContent = D.cuarzo; });
 
   /* la consulta por WhatsApp sale ya con el nombre de esta vela */

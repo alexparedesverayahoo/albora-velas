@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALBORA · Velas aromáticas con intención</title>
-<meta name="description" content="Seis velas aromáticas de cera de soya natural, hechas a mano, cada una con 3 piedras de cuarzo natural. Arma tu pedido y envíalo por WhatsApp.">
+<title>ALBORA · Velas aromáticas artesanales con intención</title>
+<meta name="description" content="Velas aromáticas artesanales de cera de soya natural. Seis creaciones hechas a mano que fusionan fragancias envolventes, cuarzos naturales y el simbolismo transformador de la llama.">
 <meta name="theme-color" content="#F8EDE0">
 <link rel="canonical" href="https://alboravelas.com/">
 <!-- la vista previa que muestra WhatsApp al compartir el enlace -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALBORA">
-<meta property="og:title" content="ALBORA · Velas aromáticas con intención">
-<meta property="og:description" content="Seis velas aromáticas de cera de soya natural, hechas a mano, cada una con 3 piedras de cuarzo natural.">
+<meta property="og:title" content="ALBORA · Velas aromáticas artesanales con intención">
+<meta property="og:description" content="Seis creaciones hechas a mano que fusionan fragancias envolventes, cuarzos naturales y el simbolismo transformador de la llama.">
 <meta property="og:url" content="https://alboravelas.com/">
 <meta property="og:locale" content="es_PE">
 <!-- La tarjeta que se ve al compartir el enlace (WhatsApp, Facebook…). La arma _fuente/compartir.mjs:
@@ -20,7 +20,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vela ALBORA encendida junto a sus tres piedras de cuarzo, con el logo de ALBORA Velas Aromáticas.">
+<meta property="og:image:alt" content="Vela ALBORA encendida junto a sus tres cuarzos naturales, con el logo de ALBORA Velas Aromáticas.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://alboravelas.com/img/compartir/albora.jpg">
 <link rel="icon" type="image/svg+xml" href="img/marca/colibri_oro.svg">
@@ -36,10 +36,11 @@
     <img src="img/marca/logo_noche.svg" alt="" width="122" height="52">
   </a>
   <nav class="barra__menu" aria-label="Secciones">
-    <a href="#tienda">Velas</a>
-    <a href="#pedir">Cómo pedir</a>
-    <a href="#cuarzo">Cuarzo</a>
+    <a href="#tienda">Colección</a>
+    <a href="#cuarzo">Cuarzos</a>
     <a href="#ritual">Ritual</a>
+    <a href="#pedir">Cómo comprar</a>
+    <a href="#regalos">Regalos</a>
   </nav>
   <div class="barra__acciones">
     <button type="button" class="barra__pedido" id="abrirPedido" aria-haspopup="dialog" aria-controls="pedido">
@@ -59,32 +60,33 @@
       <div class="hero__velo"></div>
     </div>
     <div class="hero__texto">
-      <p class="antetitulo">Velas aromáticas · Hechas a mano</p>
-      <h1 class="hero__titulo" id="heroTitulo">Enciende <em>tu intención</em></h1>
-      <p class="hero__bajada">Seis velas de cera de soya natural. Cada una con su aroma, su intención y sus 3 piedras de cuarzo natural.</p>
-      <a class="boton boton--principal" href="#tienda">Ver las seis velas</a>
+      <p class="antetitulo">Velas aromáticas artesanales de cera de soya natural</p>
+      <h1 class="hero__titulo" id="heroTitulo">Enciende <em>tu intención.</em></h1>
+      <p class="hero__bajada">Seis creaciones hechas a mano que fusionan fragancias envolventes, cuarzos naturales y el simbolismo transformador de la llama.</p>
+      <a class="boton boton--principal" href="#tienda">Explorar la colección</a>
     </div>
   </section>
 
-  <!-- ───────── Franja: así es cada vela ───────── -->
-  <ul class="franja" aria-label="Así es cada vela">
+  <!-- ───────── Franja: las características de cada vela ───────── -->
+  <ul class="franja" aria-label="Características de cada vela">
     <li>Cera de soya natural</li>
-    <li>Hecha a mano</li>
-    <li>3 piedras de cuarzo natural</li>
-    <li class="franja__extra">135 g</li>
-    <li id="franjaEntrega">Hacemos delivery donde tú nos digas</li>
+    <li>Elaboración artesanal</li>
+    <li>Fragancias seleccionadas</li>
+    <li>Tres cuarzos naturales</li>
+    <li>135 g</li>
+    <li id="franjaEntrega">Envíos previa coordinación</li>
   </ul>
 
-  <!-- ───────── La tienda: las seis velas (se arma desde js/datos.js) ───────── -->
+  <!-- ───────── Nuestra colección: las seis velas (se arman desde js/datos.js) ───────── -->
   <section class="tienda contraste" id="tienda" aria-labelledby="tiendaTitulo">
     <div class="tienda__cabeza">
       <div class="tienda__titular">
-        <p class="antetitulo">La colección · seis velas</p>
-        <h2 class="titulo titulo--medio" id="tiendaTitulo">Cada vela nace con una intención. <em>Tú eliges cuál encender.</em></h2>
+        <p class="antetitulo">Nuestra colección</p>
+        <h2 class="titulo titulo--medio" id="tiendaTitulo">Seis aromas, <em>seis intenciones.</em></h2>
       </div>
-      <div class="sello">
-        <p class="sello__titulo">Con 3 piedras de cuarzo natural</p>
-        <p class="sello__texto">Van en cada vela: siempre tres, de colores distintos.</p>
+      <div class="tienda__entrada">
+        <p class="tienda__lema">Cada vela nace con una intención. Tú eliges cuál encender.</p>
+        <p class="tienda__bajada">Descubre la fragancia que conecta con tus emociones, tus propósitos y los momentos que deseas celebrar.</p>
       </div>
     </div>
     <ul class="catalogo" id="catalogo"></ul>
@@ -97,84 +99,128 @@
     </div>
   </section>
 
-  <!-- ───────── Cómo pedir ───────── -->
-  <section class="pedir" id="pedir" aria-labelledby="pedirTitulo">
-    <div class="pedir__marco"><img class="pedir__foto" src="img/detalles/seis.jpg" alt="Las seis velas ALBORA en fila, con tres piedras de cuarzo delante" width="2400" height="1357" loading="lazy" decoding="async"></div>
-    <div class="pedir__texto">
-      <p class="antetitulo">Cómo pedir</p>
-      <h2 class="titulo titulo--medio" id="pedirTitulo">Tu pedido, <em>en tres pasos</em></h2>
-      <ol class="pedir__pasos">
-        <li><div><strong>Agrega tus velas</strong>Elige una, varias o las seis. Cada una trae sus 3 piedras de cuarzo.</div></li>
-        <li><div><strong>Envía tu pedido por WhatsApp</strong>Se abre el chat con tu lista ya escrita. Solo tienes que enviarla.</div></li>
-        <li><div><strong>Coordinamos la entrega</strong><span id="entregaPaso">Hacemos delivery donde tú nos digas.</span></div></li>
-      </ol>
-      <div class="pedir__acciones">
-        <button type="button" class="boton boton--principal" data-abrir-pedido>Ver mi pedido</button>
-        <a class="boton boton--linea" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </div>
-      <p class="pedir__nota" id="pagosTexto" hidden></p>
-    </div>
-  </section>
-
-  <!-- ───────── Cuarzo y hecha a mano ───────── -->
-  <section class="razones contraste" aria-label="Cómo es cada vela">
+  <!-- ───────── Los cuarzos y la elaboración artesanal ───────── -->
+  <section class="razones" aria-label="Los cuarzos y la elaboración artesanal">
     <article class="razon" id="cuarzo" aria-labelledby="cuarzoTitulo">
-      <div class="razon__marco"><img class="razon__foto" src="img/detalles/cuarzo.jpg" alt="Tres piedras de cuarzo natural, de colores distintos, sobre la cera de una vela ALBORA" width="2400" height="1357" loading="lazy" decoding="async"></div>
+      <div class="razon__marco"><img class="razon__foto" src="img/detalles/cuarzo.jpg" alt="Tres cuarzos naturales, de colores distintos, sobre la cera de una vela ALBORA" width="2400" height="1357" loading="lazy" decoding="async"></div>
       <div class="razon__texto">
-        <p class="antetitulo">Piedras de cuarzo natural</p>
-        <h2 class="titulo titulo--chico" id="cuarzoTitulo">Cada vela trae <em>3 piedras de cuarzo</em></h2>
-        <p class="parrafo">Siempre son tres, de colores distintos, y vienen sobre la cera. Es lo que distingue a una vela ALBORA.</p>
+        <p class="antetitulo">Los cuarzos</p>
+        <h2 class="titulo titulo--chico" id="cuarzoTitulo">Tres cuarzos naturales <em>en cada vela</em></h2>
+        <p class="parrafo">Cada creación ALBORA está decorada con tres cuarzos naturales, elegidos para acompañar simbólicamente tus intenciones.</p>
+        <p class="parrafo">Consérvalos como un recordatorio personal de aquello que deseas cultivar en tu vida.</p>
       </div>
     </article>
-    <article class="razon" id="hecha-a-mano" aria-labelledby="manoTitulo">
-      <div class="razon__marco"><img class="razon__foto" src="img/detalles/manos.jpg" alt="Manos vertiendo cera de soya en frascos de vidrio esmerilado, junto a un cuenco con piedras de cuarzo" width="2400" height="1357" loading="lazy" decoding="async"></div>
+    <article class="razon" id="elaboracion" aria-labelledby="manoTitulo">
+      <div class="razon__marco"><img class="razon__foto" src="img/detalles/manos.jpg" alt="Manos vertiendo cera de soya en recipientes de vidrio pavonado, junto a un cuenco con cuarzos naturales" width="2400" height="1357" loading="lazy" decoding="async"></div>
       <div class="razon__texto">
-        <p class="antetitulo">Vela artesanal</p>
-        <h2 class="titulo titulo--chico" id="manoTitulo">Hecha a mano, <em>de cera de soya natural</em></h2>
-        <p class="parrafo">135 gramos de cera en un frasco de vidrio esmerilado con tapa de madera.</p>
+        <p class="antetitulo">Elaboración artesanal</p>
+        <h2 class="titulo titulo--chico" id="manoTitulo">El arte de crear <em>con intención</em></h2>
+        <p class="parrafo">Cada vela ALBORA es elaborada a mano con cera de soya natural, cuidando la selección de sus fragancias, su composición y cada detalle de su presentación.</p>
+        <p class="parrafo">Se presenta en un elegante recipiente de vidrio pavonado con tapa de bambú.</p>
+        <p class="razon__dato">Contenido neto: 135 g de mezcla aromática.</p>
       </div>
     </article>
   </section>
 
-  <!-- ───────── Ritual y cuidados ───────── -->
+  <!-- ───────── Nuestra esencia ───────── -->
+  <section class="esencia contraste" id="esencia" aria-labelledby="esenciaTitulo">
+    <img class="esencia__marca" src="img/marca/colibri_oro.svg" alt="" width="74" height="74" loading="lazy" decoding="async" data-aparece>
+    <p class="antetitulo" data-aparece>Nuestra esencia</p>
+    <h2 class="titulo titulo--medio" id="esenciaTitulo" data-aparece>La luz de un <em>nuevo comienzo</em></h2>
+    <p class="esencia__entrada" data-aparece>ALBORA nace inspirada en el simbolismo del fuego, la transformación y el renacimiento.</p>
+    <p class="esencia__texto" data-aparece>Creemos que encender una vela puede ser mucho más que iluminar un espacio: puede ser una forma de honrar nuestras emociones, celebrar la vida y conectar con aquello que deseamos cultivar.</p>
+    <p class="esencia__cierre" data-aparece><span>Cada creación guarda una intención.</span> <span>Cada llama representa una nueva posibilidad.</span></p>
+  </section>
+
+  <!-- ───────── Tu ritual ALBORA, y uso y cuidado ───────── -->
   <section class="ritual" id="ritual" aria-labelledby="ritualTitulo">
     <div class="ritual__cabeza">
-      <p class="antetitulo" data-aparece>El ritual</p>
-      <h2 class="titulo titulo--medio" id="ritualTitulo" data-aparece>Tres pasos <em>antes de la llama</em></h2>
+      <h2 class="titulo titulo--medio" id="ritualTitulo" data-aparece>Tu ritual <em>ALBORA</em></h2>
     </div>
     <ol class="pasos">
       <li class="paso" data-aparece>
         <span class="paso__n" aria-hidden="true">1</span>
         <h3 class="paso__titulo">Prepara tu espacio</h3>
-        <p>Elige un lugar tranquilo y coloca tu vela sobre una superficie firme y resistente al calor.</p>
+        <p>Elige un lugar tranquilo.</p>
       </li>
       <li class="paso" data-aparece>
         <span class="paso__n" aria-hidden="true">2</span>
-        <h3 class="paso__titulo">Declara tu intención</h3>
-        <p>Respira profundo y di en voz alta, o escribe, eso que eliges manifestar.</p>
+        <h3 class="paso__titulo">Conecta con tu intención</h3>
+        <p>Respira profundamente y expresa aquello que deseas cultivar en tu vida.</p>
       </li>
       <li class="paso" data-aparece>
         <span class="paso__n" aria-hidden="true">3</span>
-        <h3 class="paso__titulo">Enciende y agradece</h3>
-        <p>Deja que el aroma te acompañe. Al terminar, apágala con calma y agradece el momento.</p>
+        <h3 class="paso__titulo">Enciende tu luz</h3>
+        <p>Disfruta de su fragancia, repite tu afirmación y visualiza tu intención.</p>
+      </li>
+      <li class="paso" data-aparece>
+        <span class="paso__n" aria-hidden="true">4</span>
+        <h3 class="paso__titulo">Agradece</h3>
+        <p>Cierra tu ritual con gratitud y apaga la vela de forma segura.</p>
       </li>
     </ol>
-    <div class="cuidados" data-aparece>
-      <h3 class="cuidados__titulo">Cuídala</h3>
+    <div class="cuidados" id="cuidado" data-aparece>
+      <h2 class="titulo titulo--chico cuidados__titulo">Uso y <em>cuidado</em></h2>
       <ul class="cuidados__lista">
-        <li>Mantenla siempre a la vista, lejos de niños, mascotas, materiales inflamables y corrientes de aire.</li>
-        <li>Deja que se enfríe antes de moverla y no la apagues con agua.</li>
+        <li>Retira cualquier residuo antes del encendido.</li>
+        <li>Recorta la mecha a 5–6 mm antes de cada uso.</li>
+        <li>Coloca la vela sobre una superficie firme y resistente al calor.</li>
+        <li>En el primer encendido, procura que la cera se derrita uniformemente en toda la superficie.</li>
+        <li>Mantenla siempre bajo supervisión, lejos de niños, mascotas, corrientes de aire y materiales inflamables.</li>
+        <li>Mantén una separación mínima de 16 cm entre velas encendidas.</li>
+        <li>Deja que se enfríe antes de moverla.</li>
+        <li>Nunca la apagues con agua.</li>
+        <li>Deja de utilizarla cuando queden aproximadamente 1,3 cm de cera.</li>
       </ul>
     </div>
+  </section>
+
+  <!-- ───────── Cómo comprar ───────── -->
+  <section class="pedir contraste" id="pedir" aria-labelledby="pedirTitulo">
+    <div class="pedir__marco"><img class="pedir__foto" src="img/detalles/seis.jpg" alt="Las seis velas ALBORA en fila, con tres cuarzos naturales delante" width="2400" height="1357" loading="lazy" decoding="async"></div>
+    <div class="pedir__texto">
+      <p class="antetitulo">Cómo comprar</p>
+      <h2 class="titulo titulo--medio" id="pedirTitulo">Tu pedido en <em>tres sencillos pasos</em></h2>
+      <ol class="pedir__pasos">
+        <li><div><strong>Elige tus favoritas</strong>Selecciona una vela, combina distintos aromas o lleva la colección completa.</div></li>
+        <li><div><strong>Envía tu pedido por WhatsApp</strong>Tu selección estará lista en un mensaje. Solo tienes que enviarlo.</div></li>
+        <li><div><strong>Coordinamos la entrega</strong>Confirmaremos la disponibilidad, el método de pago y el envío.</div></li>
+      </ol>
+      <div class="pedir__acciones">
+        <button type="button" class="boton boton--principal" data-abrir-pedido>Ver mi pedido</button>
+        <a class="boton boton--linea" data-comprar href="https://wa.me/51968271656" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+      </div>
+      <p class="pedir__nota" id="pagosTexto" hidden></p>
+    </div>
+  </section>
+
+  <!-- ───────── Regalos especiales ───────── -->
+  <section class="regalos" id="regalos" aria-labelledby="regalosTitulo">
+    <div class="regalos__texto" data-aparece>
+      <p class="antetitulo">Regalos especiales</p>
+      <h2 class="titulo titulo--medio" id="regalosTitulo">Regala luz. <em>Regala intención.</em></h2>
+      <p class="parrafo">Sorprende a alguien especial con una creación que represente aquello que deseas para su vida: amor, alegría, serenidad, unión, abundancia o conexión.</p>
+      <a class="boton boton--principal" href="#tienda">Elige tu regalo</a>
+    </div>
+    <!-- las seis velas, cada una bajo lo que se desea regalar; cada frasco lleva a la página de su vela -->
+    <ul class="regalos__velas" aria-label="Las seis velas, según lo que deseas regalar" data-aparece>
+      <li><a class="regalo" href="deseo-divino.html" style="--tono: #B87A82"><img src="img/velas/deseo_divino.webp" alt="Vela Deseo Divino" width="508" height="760" loading="lazy" decoding="async"><span>Amor</span></a></li>
+      <li><a class="regalo" href="pide-un-deseo.html" style="--tono: #C87A65"><img src="img/velas/pide_un_deseo.webp" alt="Vela Pide un Deseo" width="508" height="760" loading="lazy" decoding="async"><span>Alegría</span></a></li>
+      <li><a class="regalo" href="serenidad-del-alma.html" style="--tono: #8E8CA3"><img src="img/velas/serenidad_del_alma.webp" alt="Vela Serenidad del Alma" width="508" height="760" loading="lazy" decoding="async"><span>Serenidad</span></a></li>
+      <li><a class="regalo" href="lazos-de-amor.html" style="--tono: #BA96B0"><img src="img/velas/lazos_de_amor.webp" alt="Vela Lazos de Amor" width="508" height="760" loading="lazy" decoding="async"><span>Unión</span></a></li>
+      <li><a class="regalo" href="abundancia-infinita.html" style="--tono: #7E9785"><img src="img/velas/abundancia_infinita.webp" alt="Vela Abundancia Infinita" width="508" height="760" loading="lazy" decoding="async"><span>Abundancia</span></a></li>
+      <li><a class="regalo" href="conexion.html" style="--tono: #7792A5"><img src="img/velas/conexion.webp" alt="Vela Conexión" width="508" height="760" loading="lazy" decoding="async"><span>Conexión</span></a></li>
+    </ul>
   </section>
 
 </main>
 
 <footer class="pie contraste">
   <img class="pie__logo" src="img/marca/logo_oro.svg" alt="ALBORA" width="188" height="80" loading="lazy">
-  <p class="pie__linea">Pedidos por WhatsApp · <a id="pieWhatsapp" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener">968 271 656</a></p>
-  <p class="pie__linea" id="pieWeb"></p>
-  <p class="pie__chico">Velas aromáticas de cera de soya natural, hechas a mano, con 3 piedras de cuarzo natural.</p>
+  <p class="pie__texto">Velas aromáticas artesanales de cera de soya natural con intención y cuarzos naturales.</p>
+  <p class="pie__linea">Hechas a mano en Lima, Perú</p>
+  <p class="pie__linea">WhatsApp: <a id="pieWhatsapp" data-consulta href="https://wa.me/51968271656" target="_blank" rel="noopener">968 271 656</a></p>
+  <p class="pie__linea" id="pieWeb">alboravelas.com</p>
 </footer>
 
 <!-- ───────── WhatsApp siempre a la mano ───────── -->
@@ -195,7 +241,7 @@
     <ul class="pedido__lista" id="pedidoLista"></ul>
     <div class="pedido__vacio" id="pedidoVacio">
       <p>Todavía no agregas ninguna vela.</p>
-      <a class="boton boton--linea" href="#tienda" data-cerrar-pedido>Ver las seis velas</a>
+      <a class="boton boton--linea" href="#tienda" data-cerrar-pedido>Explorar la colección</a>
     </div>
   </div>
   <footer class="pedido__pie" id="pedidoPie">

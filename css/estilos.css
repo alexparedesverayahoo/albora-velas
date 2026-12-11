@@ -26,7 +26,8 @@
 }
 
 /* La página es clara. Las secciones que llevan la clase "contraste" van en azul noche:
-   inicio claro, tienda oscura, cómo pedir claro, cuarzo oscuro, ritual claro, pie oscuro. */
+   inicio claro, colección oscura, cuarzos y elaboración claro, esencia oscura, ritual y cuidado claro,
+   cómo comprar oscuro, regalos claro, pie oscuro. */
 :root {
   color-scheme: light;
   --fondo: #F8EDE0;
@@ -206,14 +207,15 @@ video.hero__medio.se-ve { opacity: 1; }
   letter-spacing: -.022em;
 }
 .hero__titulo em { display: block; font-style: italic; color: var(--acento); }
-.hero__bajada { margin: 0 0 2.2rem; max-width: 31ch; font-size: clamp(1rem, 1.25vw, 1.2rem); color: var(--tinta-2); }
+.hero__texto .antetitulo { text-wrap: balance; }
+.hero__bajada { margin: 0 0 2.2rem; max-width: 35ch; font-size: clamp(1rem, 1.25vw, 1.2rem); color: var(--tinta-2); text-wrap: pretty; }
 .js .hero__texto > * { opacity: 0; transform: translateY(20px); transition: opacity 1.2s var(--suave), transform 1.2s var(--suave); }
 .js .hero--lista .hero__texto > * { opacity: 1; transform: none; }
 .hero--lista .hero__texto > :nth-child(2) { transition-delay: .12s; }
 .hero--lista .hero__texto > :nth-child(3) { transition-delay: .3s; }
 .hero--lista .hero__texto > :nth-child(4) { transition-delay: .45s; }
 
-/* ---------- franja: así es cada vela ---------- */
+/* ---------- franja: las seis características de cada vela ---------- */
 .franja {
   display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 0;
   margin: 0; padding: .95rem var(--pad); list-style: none;
@@ -238,8 +240,11 @@ video.hero__medio.se-ve { opacity: 1; }
 .tienda__titular .antetitulo { margin-bottom: .8rem; }
 .tienda__titular .titulo { margin-bottom: 0; }
 .tienda__titular .titulo em { display: block; color: var(--acento); }
-/* el diferencial de la marca, dicho como en la etiqueta: entre dos filetes con rombo */
-.sello { display: grid; justify-items: center; gap: .55rem; max-width: 24rem; text-align: center; }
+/* al lado del titular: la frase de la colección y su bajada */
+.tienda__entrada { max-width: 31rem; }
+.tienda__lema { margin: 0 0 .6rem; font: 500 clamp(1.3rem, 1.7vw, 1.6rem)/1.25 var(--f-rotulo); text-wrap: balance; }
+.tienda__bajada { margin: 0; font-size: .98rem; line-height: 1.55; color: var(--tinta-2); text-wrap: pretty; }
+/* el diferencial de la marca, dicho como en la etiqueta: entre dos filetes con rombo (página de cada vela) */
 .sello__titulo {
   display: flex; align-items: center; gap: .75rem; margin: 0;
   font: 600 .78rem/1.35 var(--f-marca); letter-spacing: .2em; text-transform: uppercase; color: var(--acento);
@@ -251,7 +256,6 @@ video.hero__medio.se-ve { opacity: 1; }
     linear-gradient(45deg, transparent 35%, currentColor 35% 65%, transparent 65%) var(--rombo, right) center / .42rem .42rem no-repeat;
 }
 .sello__titulo::after { --rombo: left; }
-.sello__texto { margin: 0; font-size: .92rem; line-height: 1.45; color: var(--tinta-2); }
 
 .catalogo {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.1rem, 2.1vw, 2.1rem);
@@ -296,7 +300,17 @@ video.hero__medio.se-ve { opacity: 1; }
 .producto__nombre { margin: 0; font: italic 500 clamp(1.75rem, 2.3vw, 2.2rem)/1.02 var(--f-rotulo); letter-spacing: -.01em; }
 .producto__nombre a { text-decoration: none; }
 .producto__nombre a:hover { text-decoration: underline; text-decoration-color: var(--tono); text-decoration-thickness: 1px; text-underline-offset: .16em; }
-.producto__frase { margin: .1rem 0 .35rem; font: 500 1.14rem/1.25 var(--f-rotulo); color: var(--tinta); }
+.producto__frase { margin: .1rem 0 .1rem; font: 500 1.16rem/1.25 var(--f-rotulo); color: var(--tinta); text-wrap: pretty; }
+.producto__texto { margin: 0 0 .4rem; font-size: .9rem; line-height: 1.55; color: var(--tinta-2); text-wrap: pretty; }
+/* lo que se dice al encenderla: la afirmación de esa vela, al pie de sus datos */
+.producto__afirmacion {
+  margin: .55rem 0 0; padding-top: .85rem; border-top: 1px solid var(--linea-suave);
+  font: italic 500 1.18rem/1.28 var(--f-rotulo); color: var(--tinta); text-wrap: balance;
+}
+.producto__afirmacion span {
+  display: block; margin-bottom: .4rem;
+  font: normal 500 .6rem/1.3 var(--f-marca); letter-spacing: .22em; text-transform: uppercase; color: var(--tono-texto);
+}
 .producto__dato { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--tinta-2); }
 .producto__dato span {
   margin-right: .7em;
@@ -313,7 +327,7 @@ video.hero__medio.se-ve { opacity: 1; }
 .tienda__entrega { margin: 0; font-size: .98rem; color: var(--tinta-2); }
 .tienda__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-/* ---------- cómo pedir ---------- */
+/* ---------- cómo comprar ---------- */
 .pedir {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
   padding: clamp(3.5rem, 9vh, 6rem) var(--lado);
@@ -339,7 +353,7 @@ video.hero__medio.se-ve { opacity: 1; }
 .pedir__acciones { display: flex; flex-wrap: wrap; gap: .8rem; }
 .pedir__nota { margin: 1.3rem 0 0; font-size: .9rem; color: var(--tinta-3); }
 
-/* ---------- cuarzo y hecha a mano ---------- */
+/* ---------- los cuarzos y la elaboración artesanal ---------- */
 .razones {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.1rem, 2.1vw, 2.1rem);
   padding: clamp(3.5rem, 9vh, 6rem) var(--lado); background: var(--fondo);
@@ -353,26 +367,87 @@ video.hero__medio.se-ve { opacity: 1; }
 .razon__foto { display: block; width: 100%; height: 100%; object-fit: cover; }
 .razon__texto { padding: 1.5rem 1.7rem 1.8rem; }
 .razon__texto .antetitulo { margin-bottom: .7rem; }
-.razon__texto .parrafo { max-width: 44ch; }
+.razon__texto .parrafo { max-width: 46ch; text-wrap: pretty; }
+.razon__texto .parrafo + .parrafo { margin-top: .75rem; }
+.razon__dato {
+  margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linea-suave);
+  font: 500 1.22rem/1.3 var(--f-rotulo);
+}
 
-/* ---------- ritual y cuidados ---------- */
+/* ---------- nuestra esencia: la declaración de la marca, centrada bajo el colibrí ---------- */
+.esencia {
+  display: grid; justify-items: center; text-align: center;
+  padding: clamp(4rem, 11vh, 7rem) var(--lado);
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(197, 160, 89, .16) 0%, rgba(197, 160, 89, 0) 72%),
+    var(--fondo);
+  scroll-margin-top: var(--barra-h);
+}
+.esencia__marca { width: 4.6rem; height: auto; margin-bottom: 1.3rem; }
+.esencia .antetitulo { margin-bottom: .8rem; }
+.esencia .titulo { margin-bottom: 1.7rem; }
+.esencia .titulo em { color: var(--acento); }
+.esencia__entrada { margin: 0 0 1.1rem; max-width: 31ch; font: 500 clamp(1.35rem, 1.9vw, 1.75rem)/1.28 var(--f-rotulo); text-wrap: balance; }
+.esencia__texto { margin: 0; max-width: 56ch; font-size: clamp(1rem, 1.15vw, 1.14rem); color: var(--tinta-2); text-wrap: pretty; }
+/* el cierre, bajo un filete con rombo como el de la etiqueta */
+.esencia__cierre {
+  position: relative; display: grid; gap: .15rem;
+  margin: 2.3rem 0 0; padding-top: 2rem;
+  font: italic 500 clamp(1.4rem, 2.1vw, 1.9rem)/1.25 var(--f-rotulo); color: var(--acento);
+}
+.esencia__cierre::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 7.5rem; height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, currentColor 0 42%, transparent 42% 58%, currentColor 58%);
+}
+.esencia__cierre::after {
+  content: ""; position: absolute; top: calc(.5px - .19rem); left: 50%; width: .38rem; height: .38rem;
+  background: currentColor; transform: translateX(-50%) rotate(45deg);
+}
+
+/* ---------- tu ritual ALBORA, y uso y cuidado ---------- */
 .ritual { padding: clamp(3.5rem, 9vh, 6rem) var(--lado); background: var(--fondo-2); scroll-margin-top: var(--barra-h); }
 .ritual__cabeza { max-width: 42rem; margin-bottom: clamp(2rem, 5vh, 3.2rem); }
 .ritual__cabeza .antetitulo { margin-bottom: .8rem; }
 .ritual__cabeza .titulo { margin-bottom: 0; }
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4.2vw, 4.5rem); margin: 0; padding: 0; list-style: none; }
+.pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.4rem, 3vw, 3.2rem); margin: 0; padding: 0; list-style: none; }
 .paso { padding-top: 1.4rem; border-top: 1px solid var(--linea); }
 .paso__n { display: block; margin-bottom: .8rem; font: italic 500 clamp(2.6rem, 3.8vw, 3.6rem)/.85 var(--f-rotulo); color: var(--acento); }
 .paso__titulo { margin: 0 0 .5rem; font: 500 1.5rem/1.15 var(--f-rotulo); }
 .paso p { margin: 0; max-width: 33ch; color: var(--tinta-2); }
 .cuidados {
-  display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 1.5rem 2.5rem;
-  margin-top: clamp(2.2rem, 6vh, 3.6rem); padding-top: 1.8rem; border-top: 1px solid var(--linea-suave);
+  display: grid; grid-template-columns: minmax(10rem, 1fr) 3.4fr; gap: 1.5rem 2.5rem;
+  margin-top: clamp(2.4rem, 6vh, 3.8rem); padding-top: 2.2rem; border-top: 1px solid var(--linea);
+  scroll-margin-top: calc(var(--barra-h) + 1rem);
 }
-.cuidados__titulo { margin: .2rem 0 0; font: 500 .76rem/1.3 var(--f-marca); letter-spacing: .28em; text-transform: uppercase; color: var(--acento); }
-.cuidados__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem 2.4rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--tinta-2); }
+.cuidados .cuidados__titulo { margin: -.2rem 0 0; }
+.cuidados__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .95rem 2.4rem; margin: 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.5; color: var(--tinta-2); }
 .cuidados__lista li { position: relative; padding-left: 1.4rem; }
 .cuidados__lista li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .34rem; height: .34rem; background: var(--acento); transform: rotate(45deg); }
+
+/* ---------- regalos especiales: el texto y, al lado, las seis velas bajo lo que se desea regalar ---------- */
+.regalos {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(3.5rem, 9vh, 6rem) var(--lado); background: var(--fondo); scroll-margin-top: var(--barra-h);
+}
+.regalos__texto .antetitulo { margin-bottom: .8rem; }
+.regalos__texto .titulo em { display: block; color: var(--acento); }
+.regalos__texto .parrafo { max-width: 42ch; margin-bottom: 1.9rem; text-wrap: pretty; }
+.regalos__velas {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: clamp(.5rem, 1.3vw, 1.3rem);
+  margin: 0; padding: clamp(1.4rem, 2.6vw, 2.4rem) clamp(1rem, 2vw, 2rem) 1.4rem; list-style: none;
+  border-radius: 3px; background: linear-gradient(180deg, var(--fondo-2) 0%, color-mix(in srgb, var(--fondo-2) 45%, var(--fondo)) 100%);
+}
+.regalo { display: grid; justify-items: center; gap: .85rem; text-decoration: none; }
+.regalo img {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 14px 11px rgba(11, 24, 41, .2));
+  transition: transform .45s var(--suave);
+}
+.regalo:hover img, .regalo:focus-visible img { transform: translateY(-6px); }
+.regalo span {
+  padding-bottom: .35rem; border-bottom: 2px solid var(--tono);
+  font: 600 .6rem/1.3 var(--f-marca); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
 
 /* ---------- pie ---------- */
 .pie {
@@ -383,7 +458,7 @@ video.hero__medio.se-ve { opacity: 1; }
 .pie__logo { width: 11.5rem; height: auto; margin-bottom: 1.2rem; }
 .pie__linea { margin: 0; font: 500 .74rem/1.6 var(--f-marca); letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-2); }
 .pie__linea a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .3em; }
-.pie__chico { margin: 1.4rem 0 0; font-size: .84rem; color: var(--tinta-3); }
+.pie__texto { margin: 0 0 1.1rem; max-width: 34rem; font: 500 clamp(1.15rem, 1.5vw, 1.38rem)/1.35 var(--f-rotulo); text-wrap: balance; }
 
 /* ---------- WhatsApp siempre a la mano ---------- */
 .wsp {
@@ -482,26 +557,31 @@ video.hero__medio.se-ve { opacity: 1; }
 }
 
 /* ---------- la tienda según el ancho ---------- */
-/* cuando la franja ya no entra en una línea, pasa a cuatro columnas sin rombos */
-@media (max-width: 1239px) {
-  .franja { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem 1.5rem; text-align: center; }
+/* las seis características solo entran en una línea en pantallas muy anchas: en las demás van en
+   tres columnas (dos filas) sin rombos y, en el celular, en dos columnas */
+@media (max-width: 1799px) {
+  .franja {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem 1.5rem; text-align: center;
+    padding-inline: max(var(--pad), calc((100vw - 60rem) / 2));
+  }
   .franja li { justify-content: center; }
   .franja li + li::before { display: none; }
-  .franja__extra { display: none !important; }
 }
 
 @media (max-width: 1099px) {
   .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pasos { grid-template-columns: repeat(2, 1fr); gap: 1.8rem clamp(1.4rem, 4vw, 3rem); }
+  /* regalos: el texto arriba y las seis velas debajo, a todo el ancho */
+  .regalos { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 899px) {
   .tienda__cabeza { align-items: flex-start; }
-  .sello { justify-items: start; max-width: none; text-align: left; }
-  .sello__titulo::before { display: none; }
+  .tienda__entrada { max-width: 34rem; }
   .pedir { grid-template-columns: 1fr; }
   .razones { grid-template-columns: 1fr; }
-  .pasos { grid-template-columns: 1fr; gap: 1.6rem; }
-  .cuidados, .cuidados__lista { grid-template-columns: 1fr; }
+  .cuidados { grid-template-columns: 1fr; }
+  .cuidados__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* el aviso sube para no quedar debajo del botón de WhatsApp */
   .aviso { bottom: 5.4rem; }
 }
@@ -512,29 +592,42 @@ video.hero__medio.se-ve { opacity: 1; }
   .producto__compra .boton { min-height: 3.3rem; }
   .tienda__cierre { flex-direction: column; align-items: stretch; text-align: center; }
   .tienda__acciones, .pedir__acciones { flex-direction: column; }
+  .pasos { grid-template-columns: 1fr; gap: 1.6rem; }
+  .cuidados__lista { grid-template-columns: 1fr; }
+  /* las seis velas de regalos, en dos filas de tres */
+  .regalos__velas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .9rem; padding: 1.5rem 1.1rem 1.3rem; }
+  .regalo span { font-size: .66rem; letter-spacing: .14em; }
+  .regalos__texto .boton { width: 100%; }
 }
 
 @media (max-width: 560px) {
   .barra__acciones { gap: .45rem; }
   .barra__pedido { padding-left: .75rem; }
   /* en el celular el video ocupa como mucho el 54 % del alto que se ve (el navegador se come parte de la
-     pantalla): así el botón "Ver las seis velas" entra en la primera pantalla. Si el bloque queda más ancho
-     que alto, el video muestra más cielo a los lados; el frasco y las tres piedras siguen enteros. */
+     pantalla): así el botón "Explorar la colección" entra en la primera pantalla. Si el bloque queda más
+     ancho que alto, el video muestra más cielo a los lados; el frasco y las tres piedras siguen enteros. */
   .hero__cine { max-height: 54vh; max-height: 54svh; }
-  .hero__texto .antetitulo { font-size: .66rem; letter-spacing: .15em; white-space: nowrap; }
+  /* el antetítulo es largo: va en dos líneas parejas */
+  .hero__texto .antetitulo { font-size: .66rem; line-height: 1.45; letter-spacing: .15em; }
   /* la franja pasa a dos columnas */
   .franja { grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding-block: .9rem; font-size: .64rem; letter-spacing: .09em; }
   /* los rótulos chicos de cada vela, un punto más grandes para leerlos en el celular */
   .producto__ver { padding: .7rem .9rem; font-size: .66rem; letter-spacing: .18em; }
   .producto__intencion { font-size: .7rem; letter-spacing: .22em; }
-  .producto__dato span { font-size: .65rem; letter-spacing: .18em; }
+  .producto__dato span, .producto__afirmacion span { font-size: .65rem; letter-spacing: .18em; }
 }
 
-/* celulares bajos (iPhone SE, Android chicos): el video un poco más corto y el titular un punto menor */
+/* celulares bajos (iPhone SE, Android chicos): el video un poco más corto, el titular un punto menor y
+   la bajada más apretada, para que el botón entre en la primera pantalla con el texto de cuatro líneas */
 @media (max-width: 560px) and (max-height: 620px) {
-  .hero__cine { max-height: 48vh; max-height: 48svh; }
-  .hero__titulo { margin-bottom: .8rem; font-size: 2.9rem; }
-  .hero__bajada { margin-bottom: 1.2rem; }
+  .hero__cine { max-height: 46vh; max-height: 46svh; }
+  .hero__texto .antetitulo { margin-bottom: .7rem; }
+  .hero__titulo { margin-bottom: .7rem; font-size: 2.9rem; }
+  .hero__bajada { margin-bottom: 1.1rem; font-size: .95rem; line-height: 1.5; }
+}
+/* en los más angostos, el rótulo de "Elaboración artesanal" entra en una línea */
+@media (max-width: 340px) {
+  .razon__texto .antetitulo { letter-spacing: .2em; }
 }
 
 /* pantallas bajas de escritorio (portátiles): la barra un poco más apretada */
@@ -595,7 +688,7 @@ video.hero__medio.se-ve { opacity: 1; }
   font: italic 500 clamp(3.2rem, 6.2vw, 6.5rem)/.94 var(--f-rotulo);
   letter-spacing: -.02em; text-wrap: balance;
 }
-.vela-inicio__frase { margin: 0 0 1.6rem; max-width: 25ch; font: 500 clamp(1.3rem, 1.85vw, 1.75rem)/1.22 var(--f-rotulo); text-wrap: balance; }
+.vela-inicio__frase { margin: 0 0 1.6rem; max-width: 31ch; font: 500 clamp(1.22rem, 1.6vw, 1.55rem)/1.25 var(--f-rotulo); text-wrap: balance; }
 .vela-inicio__sello { margin-bottom: 1.9rem; }
 .vela-inicio__compra { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem .9rem; }
 .vela-inicio__compra .boton { padding-inline: 1.25rem; letter-spacing: .18em; }
@@ -640,14 +733,7 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
 .vela-aroma__texto .antetitulo { margin-bottom: .8rem; }
 .vela-aroma__texto .titulo { margin-bottom: 1.1rem; }
 .vela-aroma__texto .titulo em { color: var(--tono-texto); }
-.vela-aroma__texto .parrafo { max-width: 44ch; }
-.notas { margin: 1.8rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--linea-suave); }
-.notas li {
-  display: flex; align-items: center; gap: 1rem; padding: .68rem 0;
-  border-top: 1px solid var(--linea-suave);
-  font: italic 500 clamp(1.4rem, 1.9vw, 1.8rem)/1.15 var(--f-rotulo);
-}
-.notas li::before { content: ""; flex: none; width: .42rem; height: .42rem; background: var(--tono); transform: rotate(45deg); }
+.vela-aroma__texto .parrafo { max-width: 44ch; padding-top: 1.2rem; border-top: 1px solid var(--linea-suave); text-wrap: pretty; }
 
 /* ---------- su momento ---------- */
 .vela-momento {
@@ -662,10 +748,9 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
 .vela-momento__foto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
 .vela-momento__texto .antetitulo { margin-bottom: .9rem; }
 .vela-momento__cita {
-  margin: 0 0 1.3rem; max-width: 20ch;
+  margin: 0; max-width: 21ch;
   font: italic 500 clamp(2rem, 3.3vw, 3.2rem)/1.08 var(--f-rotulo); letter-spacing: -.012em; text-wrap: balance;
 }
-.vela-momento__texto .parrafo { max-width: 50ch; }
 .vela-momento__pie {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.6rem;
   margin-top: clamp(1.8rem, 4vh, 2.6rem); padding-top: 1.6rem; border-top: 1px solid var(--linea);
@@ -678,6 +763,12 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
   font-size: .9rem; line-height: 1.35;
 }
 .vela-momento__ritual { margin: 0; font: 500 1.28rem/1.35 var(--f-rotulo); }
+.vela-momento__enlace {
+  display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .3rem;
+  font: 600 .66rem/1.3 var(--f-marca); letter-spacing: .2em; text-transform: uppercase;
+  text-decoration: underline; text-decoration-color: var(--tono); text-decoration-thickness: 2px; text-underline-offset: .45em;
+}
+.vela-momento__enlace:hover { text-decoration-color: currentColor; }
 
 /* ---------- así es tu vela, y la caja para pedirla ---------- */
 .vela-ficha {
@@ -745,7 +836,7 @@ video.vela-inicio__medio.se-ve { opacity: 1; }
   .banda__notas { font-size: 1.08rem; }
   .banda__base { font-size: .6rem; letter-spacing: .12em; text-wrap: balance; }
   .vela-inicio__texto { padding: .5rem var(--pad) 2.6rem; }
-  /* "Las seis velas" con alto de dedo */
+  /* "Nuestra colección" (volver) con alto de dedo */
   .volver { min-height: 2.75rem; margin-bottom: .3rem; padding-block: 0; }
   .vela-inicio__nombre { font-size: clamp(2.9rem, 13vw, 4.4rem); margin-bottom: .8rem; }
   .vela-inicio__frase { margin-bottom: 1.2rem; }
@@ -883,7 +974,7 @@ html { -webkit-tap-highlight-color: rgba(134, 98, 31, .14); }
   .hero__medio { object-position: 81% 50%; }
   .hero__velo { background: linear-gradient(90deg, var(--fondo) 0%, rgba(var(--velo), 0) 18%); }
   .hero__texto { flex: 1; align-self: center; width: auto; margin: 0; padding: calc(var(--barra-h) + .2rem) 1.2rem 1rem var(--pad); }
-  .hero__texto .antetitulo { margin-bottom: .6rem; font-size: .6rem; letter-spacing: .16em; white-space: nowrap; }
+  .hero__texto .antetitulo { margin-bottom: .6rem; font-size: .6rem; letter-spacing: .16em; }
   .hero__titulo { margin-bottom: .7rem; font-size: clamp(2.3rem, 6vw, 3.2rem); }
   .hero__bajada { max-width: none; margin-bottom: 1rem; font-size: .95rem; line-height: 1.45; }
 
